@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "purpose": "Bounded Part 11 relevance-only neural comparison; declared before fitting",
+  "data_config": "configs/initial_baselines.json",
+  "common": {"epochs": 32, "patience": 6, "batch_size": 1024, "threads": 1, "weight_decay": 0.0001},
+  "trials": [
+    {"id": "uniform64", "hidden": [64], "lr": 0.0003, "pairs_per_query": 600, "pair_weighting": "uniform"},
+    {"id": "uniform128", "hidden": [128], "lr": 0.001, "pairs_per_query": 300, "pair_weighting": "uniform"},
+    {"id": "ndcg64", "hidden": [64], "lr": 0.0003, "pairs_per_query": 600, "pair_weighting": "ndcg"},
+    {"id": "ndcg128", "hidden": [128], "lr": 0.0003, "pairs_per_query": 600, "pair_weighting": "ndcg"},
+    {"id": "gap128", "hidden": [128], "lr": 0.001, "pairs_per_query": 400, "pair_weighting": "label_gap"},
+    {"id": "deep_ndcg", "hidden": [128, 64], "lr": 0.0003, "pairs_per_query": 600, "pair_weighting": "ndcg"}
+  ],
+  "initial_seed": 0,
+  "confirmation": {"seeds": [1, 2], "rule": "Highest DEV nDCG fresh single configuration, fewer parameters then ID for exact ties; fit two additional seeds of that configuration only"},
+  "legacy_parents": {
+    "plain64": "runs/p05-baselines-20261017132236Z/pairwise/pairwise_model.pt",
+    "plain128": "runs/pre8-hardening-20261018T224536Z/pairwise-refinement/jobs/wide_shallow/attempt-001/pairwise_model.pt",
+    "ndcg64": "runs/pre8-hardening-20261018T224536Z/pairwise-refinement/jobs/weighted_stable/attempt-001/pairwise_model.pt"
+  },
+  "incumbent": "runs/pre8-three-model-20261019T083913Z/candidate/pairwise_model.pt",
+  "ensembles": {
+    "weights": "fixed equal; no fitted blend weights",
+    "seed0_shallow128": "each fresh one-layer 128 + legacy plain64 + legacy ndcg64",
+    "seed0_shallow64": "each fresh one-layer 64 + legacy plain128 + legacy ndcg64",
+    "confirmation_shallow128": "each additional seed + legacy plain64 + legacy ndcg64; mean of any two fresh confirmation-family seeds (256 units)",
+    "confirmation_shallow64": "each additional seed + legacy plain128 + legacy ndcg64; mean of all three fresh confirmation-family seeds (192 units)",
+    "deep": "single networks only; no merge above staff width/depth bounds"
+  },
+  "selection": {
+    "primary": "Actual staff-loadable artifact DEV query-macro nDCG@10",
+    "promotion_min_gain": 0.001,
+    "half_split_guardrail": "Both fixed contiguous DEV-query halves must be no worse than incumbent by 0.001",
+    "near_tie": 0.0003,
+    "near_tie_preference": "Fewer parameters, then fewer parents, then candidate ID",
+    "fallback": "Retain incumbent when no eligible candidate clears guardrails",
+    "query_comparison": "Paired descriptive changes; no unbiased test or statistical-significance claim after DEV selection"
+  },
+  "budget": {"maximum_new_fits": 8, "concurrent_jobs": 2, "cpus_per_job": 4, "ram_gb_per_job": 8, "wall_minutes_per_stage_job": 35},
+  "split_roles": {
+    "fit": "TRAIN labels only, TRAIN-only standardizer",
+    "dev": "Checkpoint, stopping, configuration, seed-family and fixed-ensemble selection; already repeatedly used for tuning",
+    "held_out": "No held-out rows or labels obtained; no distillation, teacher scores or outside datasets",
+    "other_tracks": "Fusion, pointwise, LambdaMART and C1 recipe retained unchanged"
+  }
+}

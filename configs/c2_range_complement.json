@@ -1,0 +1,17 @@
+{
+  "reason": "The rank+minmax family failed its standalone fold-0 screen. Check whether it is complementary in a fixed ensemble before discarding its remaining two CV fits. This is an explicitly adaptive follow-up, recorded after standalone metrics and before observing any mixture metrics.",
+  "weights": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "prefixes": [
+    600,
+    1000,
+    1600
+  ],
+  "screen": "Only continue the weak standalone family if a fixed mean beats the incumbent on TRAIN fold 0 by at least .001.",
+  "confirmation": "Then use folds 1 and 2; require three-fold mean at least incumbent + .0005 and at least two positive fold gains before any final fit. No outer-fold stopping.",
+  "budget": "Use only the unused two CV fits and at most three final fits of the original 6/6 maximum. No hidden data or private-version simulation.",
+  "B_guard": "The same full-precision nominal B floor remains mandatory."
+}

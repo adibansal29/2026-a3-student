@@ -1,0 +1,37 @@
+{
+  "purpose": "Label-free query context after whole-feature omission worsened validation. Preserve all raw/rank/minmax columns; append query-wise feature means and population standard deviations. Independent pure LambdaRank, no incumbent blend.",
+  "params": {
+    "objective": "lambdarank",
+    "num_leaves": 63,
+    "learning_rate": 0.04,
+    "min_data_in_leaf": 250,
+    "lambda_l2": 20,
+    "min_gain_to_split": 0.01,
+    "feature_fraction": 0.7,
+    "feature_fraction_bynode": 0.8,
+    "bagging_fraction": 0.85,
+    "bagging_freq": 1,
+    "max_bin": 127,
+    "lambdarank_truncation_level": 30
+  },
+  "prefixes": [
+    600,
+    1000,
+    1600
+  ],
+  "screen_fold0_min_ndcg": 0.48042617405013444,
+  "selection": {
+    "screen_fold0_min_ndcg": 0.48042617405013444,
+    "first3_min_gain_over_283": 0.003,
+    "first3_positive_folds_required": 3,
+    "confirmation_folds": [
+      3,
+      4
+    ],
+    "confirmation_rule": "Select one prefix using folds0/1/2 only, then evaluate it on folds3/4; require both positive against frozen old raw-rank control, confirmation mean gain >=.003, and paired query-bootstrap 95% lower bound >0. No incumbent mixing.",
+    "full5_mean_min": 0.4885,
+    "no_new_zip_for_tiny_gains": true
+  },
+  "roles": "Released TRAIN grouped queries only. Missing/infinite input and public schema implementation must be tested before any deployment if validation qualifies. No hidden data or simulated C2 versions.",
+  "budget": "One fold0 screen initially. Remaining folds/final fitting only if the stronger gate is met. Max two scheduled 4-CPU/8GB jobs."
+}

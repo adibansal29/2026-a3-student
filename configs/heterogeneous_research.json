@@ -1,0 +1,13 @@
+{
+  "purpose":"Separate fixed heterogeneous ensemble after all pure XGBoost screens fail. Complementary errors can matter even when individual accuracy is lower. Preserve original pure-study rejection and thresholds.",
+  "base_protocol":"configs/xgb_research.json",
+  "family":"topk",
+  "prefix":1600,
+  "weights":{"incumbent_283":0.5,"xgboost_topk":0.5},
+  "screen":"Use existing original-TRAIN fold0 native predictions only; no training, coefficient or prefix search. Require nDCG gain >=.003 and paired query-bootstrap lower95 >0.",
+  "confirmation":"Only if screen passes, freeze this family/prefix/weight and fit original TRAIN folds1/2. Require all three positive, mean gain >=.003 and paired lower95 >0 against matched #283 analogues. No final model without those checks and a separate confirmation plan.",
+  "budget":{"screen_new_fits":0,"conditional_additional_fits":2,"cpus":4,"ram_gb":8,"concurrency":2},
+  "runtime_feasibility":"Final mixture, if later qualified, uses one fixed XGBoost seed0 plus preserved #283, not three extra parents. Exact size and two-second runtime must pass before packaging.",
+  "research":"https://proceedings.mlr.press/v14/burges11a.html",
+  "integrity":"This is a separate post-screen experiment, not a relaxation of the pure-family gate. Existing TRAIN folds are adaptive development. No hidden versions, held-out labels, external ranking data, teacher targets or agent portal submission."
+}

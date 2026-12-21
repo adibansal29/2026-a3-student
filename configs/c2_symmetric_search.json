@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "data_config": "configs/initial_baselines.json",
+  "folds": "configs/part8_train_folds.json",
+  "folds_sha256": "cdf9c95cba5688cd565c9717f44ffb7dd4b752421795b241c0fed34bd0146e19",
+  "data_cache": "/scratch/ee/btech/ee3231219/col764-a3/cache-web10k-v1",
+  "old_remote": "/scratch/ee/btech/ee3231219/col764-a3/score-recovery-20261019T202245Z",
+  "range_remote": "/scratch/ee/btech/ee3231219/col764-a3/c2-range-20261020T122418Z",
+  "purpose": "Alternative symmetric boosted ranking trees: CatBoost YetiRank with original-query TRAIN CV, converted exactly to native LightGBM identity trees. No extra inference dependency.",
+  "previous_remote": "/scratch/ee/btech/ee3231219/col764-a3/c2-training-20261020T140910Z",
+  "incumbent": {
+    "submission_id": 283,
+    "archive": "a3-submission-c2-training-bestcv.zip",
+    "archive_sha256": "0ac6f69f89323b2b756f1b6054eebab3776a6482dfd4c46a4a827198c004ee13",
+    "model_sha256": "2f6dd84015c2819e68ef736fc9aa16f1b2e4f09a01d1ef074be922bb324d2ad9",
+    "B": 0.6519,
+    "P": 0.4412,
+    "C2": 0.3667,
+    "cv_folds": [
+      0.47942617405013443,
+      0.49250429336029233,
+      0.48557358074631585
+    ]
+  },
+  "mode": "raw_rank_minmax",
+  "profiles": [
+    {
+      "id": "yeti-ndcg",
+      "params": {
+        "loss_function": "YetiRank:mode=NDCG;top=10;dcg_type=Exp;dcg_denominator=LogPosition"
+      }
+    },
+    {
+      "id": "yeti-classic",
+      "params": {
+        "loss_function": "YetiRank"
+      }
+    }
+  ],
+  "common": {
+    "iterations": 1000,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 10.0,
+    "random_strength": 1.0,
+    "bootstrap_type": "Bernoulli",
+    "subsample": 0.8,
+    "rsm": 0.8,
+    "border_count": 128,
+    "grow_policy": "SymmetricTree",
+    "boosting_type": "Plain",
+    "thread_count": 4,
+    "allow_writing_files": false,
+    "verbose": 200
+  },
+  "prefixes": [
+    300,
+    600,
+    1000
+  ],
+  "blend_new_weights": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "cv_folds": [
+    0,
+    1,
+    2
+  ],
+  "final_seeds": [
+    0,
+    1,
+    2
+  ],
+  "selection": {
+    "screen": "Fit both predeclared losses on fold0; confirm at most the better one on folds1 and2 if its best mixture is within .002 of matched #283. No outer early stopping.",
+    "confirmation_mean_gain_floor": 0.001,
+    "positive_folds_required": 2,
+    "prefix_tolerance": 0.0005,
+    "B_guard": "Student allows a B tradeoff for overall score. Preserve #283 exactly.",
+    "export_feasibility": "Fixed native means must be under 50 MB and max 2 seconds for the stress rerank. If a mixture fails a cap, report it and choose the best pre-evaluated feasible option; do not change training based on DEV labels."
+  },
+  "split_roles": {
+    "selection": "Original TRAIN query folds only; no query, document or relevance leakage.",
+    "final": "Fixed final TRAIN+DEV fit; DEV is explicitly in-sample.",
+    "frozen": "A fusion, neural weights, inference, C1 recipe byte-preserved from #283.",
+    "hidden": "No withheld rows, labels, identification or reconstruction. Released TRAIN/DEV only."
+  },
+  "research": [
+    "https://catboost.ai/docs/en/concepts/loss-functions-ranking?lang=en",
+    "https://catboost.ai/docs/en/features/export-model-to-json",
+    "https://proceedings.mlr.press/v14/gulin11a.html"
+  ],
+  "maximum_cv_fits": 4,
+  "maximum_final_fits": 3,
+  "maximum_concurrent_jobs": 2,
+  "cpu_per_job": 4,
+  "memory_gb_per_job": 8,
+  "optional_trainer": {
+    "version": "catboost==1.2.8",
+    "grade_runtime": "No CatBoost; native LightGBM text with custom identity objective, actual parent training losses recorded in manifests.",
+    "offline_archive_sha256": "76981092c6aa7a881306e76505f69a23938da0850ed891bb838c7ddb9126f3e8"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "purpose": "Generic training regularization and query-view augmentation; prioritize overall score, allowing B tradeoffs explicitly authorized by the student.",
+  "data_config": "configs/initial_baselines.json",
+  "folds": "configs/part8_train_folds.json",
+  "folds_sha256": "cdf9c95cba5688cd565c9717f44ffb7dd4b752421795b241c0fed34bd0146e19",
+  "data_cache": "/scratch/ee/btech/ee3231219/col764-a3/cache-web10k-v1",
+  "old_remote": "/scratch/ee/btech/ee3231219/col764-a3/score-recovery-20261019T202245Z",
+  "range_remote": "/scratch/ee/btech/ee3231219/col764-a3/c2-range-20261020T122418Z",
+  "incumbent": {
+    "submission_id": 267,
+    "archive": "a3-submission-c2-distance.zip",
+    "archive_sha256": "2b938068ca9afa6966dbc5040c8bba7b99c01ff82ab8d647dd88f6f543d15b4c",
+    "model_sha256": "c21a4ffafdf4e50ce9de6ba569186f583c068512248544231ca5f1613cca8781",
+    "B": 0.6342,
+    "P": 0.4412,
+    "C2": 0.3669,
+    "cv_folds": [0.4780475412342753, 0.49079595613988547, 0.48400600718571685]
+  },
+  "mode": "raw_rank",
+  "profiles": [
+    {"id": "extra", "params": {"extra_trees": true}, "augmentation_copies": 0},
+    {"id": "views", "params": {}, "augmentation_copies": 1, "augmentation_fraction": 0.7},
+    {"id": "top13", "params": {"lambdarank_truncation_level": 13}, "augmentation_copies": 0}
+  ],
+  "common": {
+    "num_leaves": 63,
+    "learning_rate": 0.04,
+    "min_data_in_leaf": 250,
+    "lambda_l2": 20,
+    "min_gain_to_split": 0.01,
+    "feature_fraction": 0.7,
+    "feature_fraction_bynode": 0.8,
+    "bagging_fraction": 0.85,
+    "bagging_freq": 1,
+    "max_bin": 127,
+    "lambdarank_truncation_level": 30
+  },
+  "prefixes": [600, 1200, 2000],
+  "blend_new_weights": [0.25, 0.5, 0.75, 1.0],
+  "cv_folds": [0, 1, 2],
+  "final_seeds": [0, 1, 2],
+  "selection": {
+    "screen": "Fit three profiles on outer TRAIN fold 0 without outer stopping. Confirm at most two with the best fixed-prefix/blend score, provided it is within .002 of #267 on fold 0.",
+    "confirmation_mean_gain_floor": 0.001,
+    "positive_folds_required": 2,
+    "prefix_tolerance": 0.0005,
+    "blend": "At most one confirmed family, selected by three TRAIN-fold mean, preferring a smaller prefix within .0005. Fixed arithmetic means, no query-ID features or row lookups.",
+    "B_guard": "No mandatory B floor: student explicitly prioritizes total score and permits a B tradeoff. Report full-precision DEV B as in-sample, never as unseen generalization.",
+    "publish": "At most two new clearly named experimental ZIPs: a TRAIN-CV-selected C2 candidate and optionally its B-preserving mixture with #267. Keep #267 and a3-submission.zip byte-identical. Hidden C2 remains unknown until the student's portal evaluation."
+  },
+  "maximum_cv_fits": 7,
+  "maximum_final_fits": 3,
+  "maximum_concurrent_jobs": 2,
+  "cpu_per_job": 4,
+  "memory_gb_per_job": 8,
+  "split_roles": {
+    "selection": "Only released TRAIN, split by original query before any sampled views. Three outer query folds, no outer-fold early stopping.",
+    "final": "Released TRAIN+DEV, declared fixed prefixes; DEV metrics are in-sample.",
+    "sampling": "Original training queries plus one 70% document subset per eligible query, without replacement. Sampling ignores labels; each view recomputes query-relative features.",
+    "frozen": "#267 fusion, neural artifacts, inference code and C1 recipe.",
+    "hidden": "No withheld rows, labels, identification or reconstruction of C2 versions. No outside LTR data."
+  },
+  "research": [
+    "https://proceedings.mlr.press/v14/burges11a/burges11a.pdf",
+    "https://lightgbm.readthedocs.io/en/v4.6.0/Parameters.html"
+  ]
+}

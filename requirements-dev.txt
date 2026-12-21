@@ -1,0 +1,7 @@
+# Reproducible CPU development baseline for Python 3.12 on Windows or Linux.
+# The original requirements.txt remains the grading dependency contract.
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==1.26.4
+lightgbm==4.6.0
+torch==2.7.1+cpu
+pytest==8.3.5

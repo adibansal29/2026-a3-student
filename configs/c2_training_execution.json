@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "reason": "One final seed hit the debug queue's 30-minute hard cap while the other two completed in 12-14 minutes. No model was saved by the failed attempt.",
+  "retry": {"seed": 1, "queue": "standard", "wall_minutes": 45, "cpus": 4, "memory_gb": 8, "same_data_params_and_prefixes": true},
+  "attempt_accounting": "Three unique final seeds; one identical timeout retry adds a fourth attempted final job, with no new statistical trial or hyperparameter selection.",
+  "export_adaptation_before_new_DEV_or_C2_results": {
+    "selected": "Use the three existing TRAIN outer-fold views models (folds 0,1,2, each seed 0) at the already eligible 1200 prefix, blended 50/50 with #267. This is a TRAIN-bagging control; its fresh component never fits DEV.",
+    "bestcv": "Use the three completed full TRAIN+DEV views seeds at the already eligible 2000 prefix, with 25% fresh weight and 75% #267.",
+    "reason": "Use available models for a distinct lower-capacity, training-bagged C2 alternative while the pooled retry runs. Published LambdaMART bagging motivates diversity; hidden C2 improvement is unknown. At most two new ZIPs, no additional training fits."
+  },
+  "CV_interpretation": "The reported three-fold scores are held-out single-fold-parent comparisons used to choose the family/prefix, not a re-evaluation of the final TRAIN-bag ensemble on TRAIN (which would leak overlapping fitting queries).",
+  "split_declaration": "Overall both artifacts include #267, which fits TRAIN+DEV, so DEV is in-sample. The smaller control's fresh parents use only TRAIN fold fitting queries; the larger fresh parents use TRAIN+DEV.",
+  "unchanged": ["inference", "fusion", "P artifacts", "C1 recipe", "learning parameters", "prefix/weight selection", "data checksums"]
+}

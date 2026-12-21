@@ -1,0 +1,17 @@
+{
+  "purpose":"Independent Track A research: per-query channel dispersion changes effective relative weights; preserve every ranking/neural/C1 artifact",
+  "data_config":"configs/initial_baselines.json",
+  "folds":"configs/part8_train_folds.json",
+  "folds_sha256":"cdf9c95cba5688cd565c9717f44ffb7dd4b752421795b241c0fed34bd0146e19",
+  "units":16,
+  "methods":["minmax","zscore","dbsf2","dbsf3","iqr"],
+  "channel_policy":"Use all three incumbent active channels; JM weight fixed zero. Full simplex at units16, 153 weights per normalization, 765 policies total.",
+  "selection":"TRAIN only. For every outer TRAIN fold choose normalization/weights on the other four folds and score the held-out fold. Freeze the full-TRAIN winner by nDCG, then MAP tie break, before DEV is opened.",
+  "nested_gate":{"minimum_ndcg_gain":0.001,"minimum_positive_folds":4,"paired_query_bootstrap_lower_95_gt":0},
+  "DEV":"Only the one TRAIN-selected policy and the frozen incumbent are evaluated after the nested gate passes. No DEV grid, reweighting or method selection.",
+  "promotion":"Actual DEV rounded nearest-.005 A bands must not decrease, and at least one must increase. Independently replay all queries through public functions. Verify correctness and runtime before any ZIP.",
+  "baseline_weights":{"bm25_whole_document":0.375,"bm25_title":0.25,"lmir_dir_whole_document":0.375,"lmir_jm_whole_document":0.0},
+  "budget":"One offline 765-policy TRAIN sweep and at most one selected DEV evaluation, no fitted model or new data. Local one-thread NumPy while tree jobs use the authorized HPC queue.",
+  "research":["https://qdrant.tech/documentation/search/hybrid-queries/#distribution-based-score-fusion-dbsf","https://arxiv.org/abs/2210.11934"],
+  "integrity":"Hand-written fusion, no external fusion library. Original DBSF is unclipped; zscore is ranking-equivalent under fixed weights. dbsf2/dbsf3 here explicitly denote clipped variants. Query-local moments use scores only. TRAIN selects policies as section4.1 requires. No hidden data, extra ranking dataset, teacher scores or portal upload."
+}

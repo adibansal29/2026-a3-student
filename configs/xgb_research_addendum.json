@@ -1,0 +1,7 @@
+{
+  "base_protocol":"configs/xgb_research.json",
+  "reason":"Frozen before observing any real-data screening scores: stronger-than-default regularization alone is not a fair test of a new implementation. Add one library-default min-child/L2 control without changing features, sampling, prefixes, gates or runtime caps.",
+  "profiles":[{"id":"defaults","params":{"lambdarank_pair_method":"topk","lambdarank_num_pair_per_sample":13,"lambdarank_score_normalization":true,"min_child_weight":1,"reg_lambda":1}}],
+  "budget_delta":{"additional_screen_fits":1,"new_maximum_cv_fits":10,"maximum_final_fits":3,"maximum_concurrency_unchanged":2},
+  "research":"https://xgboost.readthedocs.io/en/release_3.0.0/parameter.html#parameters-for-tree-booster"
+}

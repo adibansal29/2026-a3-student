@@ -1,0 +1,16 @@
+{
+  "purpose": "Fixed means of the incumbent and new feature families, without refitting or changing other tracks",
+  "new_model_weights": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "eligible_prefixes": "Only those frozen by the TRAIN-only range-choice.json before pooled final fitting",
+  "cv": "Same three disjoint TRAIN query folds; old family always uses its frozen 1000-tree single-parent OOF models. New prefixes selected within the predeclared profile tolerance. No hidden-version simulation.",
+  "selection": "Within each new family, require the full-precision incumbent B floor on DEV (in-sample), then maximize the TRAIN CV mean of the fixed combination; ties within 0.0005 prefer fewer total trees then greater new-model weight. Export at most one per family, at most two total.",
+  "B_floor": 0.6279855880271468,
+  "model_export": "Numeric LambdaMART leaves/thresholds preserved when remapping into the common raw+rank+minmax schema; fixed weighted mean via native leaf scaling. Every TRAIN/DEV row must match the declared parent combination within 2e-12.",
+  "new_training_fits": 0,
+  "accepted_main_zip_overwrite": false
+}

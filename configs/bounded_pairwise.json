@@ -1,0 +1,14 @@
+{
+  "version":1,
+  "purpose":"Conditional neural follow-up after none of six mixed-sampling means beats the incumbent promotion gate",
+  "trigger":"Student asks to focus P/C2; query-batched mixed sampling improves its control but its final means do not beat the retained DEV .448126 artifact",
+  "train_diagnostic":{"fraction_abs_z_gt5":0.0022722589779609766,"fraction_squared_input_mass_abs_z_gt5":0.37435579076704506,"max_abs_z":828.3216552734375,"receipt":"runs/other-tracks-20261020T094133Z/neural-input-tail-diagnostic.json"},
+  "feature_clip":5.0,
+  "method":"Fit raw affine standardizer on TRAIN, clip standardized features to [-5,5], then run the already tested mixed query trainer with its own TRAIN-only affine standardizer. Export clipping and affine folding as two fixed ReLU layers followed by the learned head, within the pristine staff 3-layer/256-unit format.",
+  "base_protocol":"configs/other_tracks_focus.json",
+  "cv":"Reuse the same outer folds 0,1,2 and deterministic inner stopping queries. Three new fixed clip=5 fits, same mixed settings. Advance only if mean gain versus unbounded mixed >= .001 and at least two fold gains are positive. No outer stopping or clipping-threshold search.",
+  "final":"At most three new full-TRAIN seeds 0,1,2, with DEV checkpoint selection. One fixed equal three-head mean, encoded with shared fixed clipping layers, no legacy blending or coefficient search.",
+  "promotion":"Actual exported staff-loaded DEV gain >= .002 versus retained incumbent and positive gain on both fixed halves; otherwise retain incumbent. All preprocessing statistics use TRAIN only. New held-out improvement requires the portal.",
+  "budgets":{"additional_cv_fits":3,"additional_final_fits":3,"maximum_concurrent_jobs_unchanged":2,"cpus_per_job":4,"ram_gb":8,"wall_minutes":30},
+  "integrity":"Relevance labels only; no teacher scores, external datasets, hidden labels/versions, runtime per-query normalization, custom neural loader or extra artifact fields. Development is adaptive and disclosed."
+}

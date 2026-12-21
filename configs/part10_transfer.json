@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "purpose": "Bounded transfer-method comparison; no hidden-benchmark identification or external LTR data",
+  "seed": 0,
+  "data": "Released Fold1 TRAIN only; existing verified float32 cache",
+  "train_sha256": "6eb3fae4e1186e1242a6520f53a98abdbcde5b926dd19a28e51239284b1d55dc",
+  "folds": "configs/part8_train_folds.json",
+  "folds_sha256": "cdf9c95cba5688cd565c9717f44ffb7dd4b752421795b241c0fed34bd0146e19",
+  "nested_protocol": {
+    "outer_folds": [0, 1, 2, 3, 4],
+    "inner_validation": "Original fold (outer+1) mod 5; other three folds fit gradients",
+    "roles": "60% TRAIN fit, 20% TRAIN inner stopping, 20% TRAIN outer reporting; query-disjoint",
+    "same_inputs_for_all_candidates": true,
+    "legacy_validation": "Unused, as in the original recipe",
+    "dev": "Not read for recipe selection",
+    "outer_score_status": "Adaptive method-selection estimate, not an unbiased final transfer test"
+  },
+  "candidates": [
+    {"id": "legacy", "num_leaves": 15, "rounds": 100, "min_data_in_leaf": 50,
+     "learning_rate": 0.05, "lambda_l2": 1.0, "feature_fraction": 0.8,
+     "bagging_fraction": 0.8, "bagging_freq": 1, "max_bin": 255,
+     "lambdarank_truncation_level": 30},
+    {"id": "balanced", "max_leaves": 31},
+    {"id": "expressive", "max_leaves": 63}
+  ],
+  "adaptive_rules": {
+    "min_data_in_leaf": "clip(floor(TRAIN rows / 4000), 10, 100)",
+    "num_leaves": "max(2, min(profile maximum, floor(rows / (2 * min_data_in_leaf))))",
+    "learning_rate": 0.05,
+    "lambda_l2": 5.0,
+    "feature_fraction": 0.9,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "max_bin": 127,
+    "lambdarank_truncation_level": 30,
+    "round_cap": "800 if TRAIN rows * common feature width >= 100000000, otherwise 1200",
+    "stopping": "80 rounds without strict improvement in staff-convention inner-validation nDCG@10",
+    "no_validation_ordering_signal": "Fixed min(round_cap, 200) trees, without stopping",
+    "fit": "One TRAIN-only fit; save best prefix; never refit on validation",
+    "determinism": "Fixed work limits, four CPU threads, force_col_wise, deterministic=True and all data/feature/bagging seeds set explicitly"
+  },
+  "selection": {
+    "metric": "Mean outer query-macro nDCG@10 over all five equal-query folds",
+    "minimum_gain_over_legacy": 0.003,
+    "near_tie_tolerance": 0.001,
+    "near_tie": "Prefer balanced over expressive within tolerance of the higher mean",
+    "fallback": "Retain the legacy recipe if neither adaptive candidate clears the gain threshold or the selected candidate fails capacity/reliability checks"
+  },
+  "resources": {
+    "threads_per_job": 4,
+    "memory_gb": 8,
+    "max_concurrent_jobs": 2,
+    "per_fold_job_walltime_minutes": 25,
+    "synthetic_capacity_train_rows": 500000,
+    "synthetic_capacity_features": 300,
+    "synthetic_capacity_queries": 5000,
+    "capacity_recipe_timeout_seconds": 1200,
+    "capacity_validation_rows": 100000,
+    "capacity_values": "Independent continuous random features; no repeated row-pattern shortcut",
+    "capacity_check": "Actual train wrapper, both text inputs, model reload, finite predictions, staff ranking API, peak Linux RSS, file-read audit",
+    "synthetic_checks": "Original three transfer fixtures; additional binary-label/feature-permutation check and deterministic repeats"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "purpose": "Architecture reset after #353/#358 failed overall; original-feature subspaces with no incumbent blend; direct released-DEV fusion-band audit.",
+  "data_config": "configs/initial_baselines.json",
+  "data_cache": "/scratch/ee/btech/ee3231219/col764-a3/cache-web10k-v1",
+  "folds": "configs/part8_train_folds.json",
+  "folds_sha256": "cdf9c95cba5688cd565c9717f44ffb7dd4b752421795b241c0fed34bd0146e19",
+  "mode": "raw_rank_minmax",
+  "width": 136,
+  "views": 3,
+  "parents": 3,
+  "mask_seed": 76421,
+  "prefixes": [
+    600,
+    1000,
+    1600
+  ],
+  "common": {
+    "objective": "lambdarank",
+    "num_leaves": 63,
+    "learning_rate": 0.04,
+    "min_data_in_leaf": 250,
+    "lambda_l2": 20,
+    "min_gain_to_split": 0.01,
+    "feature_fraction": 0.7,
+    "feature_fraction_bynode": 0.8,
+    "bagging_fraction": 0.85,
+    "bagging_freq": 1,
+    "max_bin": 127,
+    "lambdarank_truncation_level": 30
+  },
+  "incumbent": {
+    "submission_id": 283,
+    "archive": "a3-submission-c2-training-bestcv.zip",
+    "archive_sha256": "0ac6f69f89323b2b756f1b6054eebab3776a6482dfd4c46a4a827198c004ee13",
+    "B": 0.6519,
+    "P": 0.4412,
+    "C2": 0.3667,
+    "cv_first3": [
+      0.47942617405013443,
+      0.49250429336029233,
+      0.48557358074631585
+    ]
+  },
+  "control": {
+    "remote": "/scratch/ee/btech/ee3231219/col764-a3/c2-range-20261020T122418Z",
+    "profile": "augmented63",
+    "old_raw_rank_remote": "/scratch/ee/btech/ee3231219/col764-a3/score-recovery-20261019T202245Z",
+    "old_raw_rank_folds": [
+      0.4761335616776881,
+      0.48731484231356814,
+      0.4841221147477492,
+      0.4836988738074775,
+      0.4959850452395043
+    ]
+  },
+  "selection": {
+    "screen_fold0_min_ndcg": 0.48042617405013444,
+    "first3_min_gain_over_283": 0.003,
+    "first3_positive_folds_required": 3,
+    "confirmation_folds": [
+      3,
+      4
+    ],
+    "confirmation_rule": "Select one prefix using folds0/1/2 only, then evaluate it on folds3/4; require both positive against frozen old raw-rank control, confirmation mean gain >=.003, and paired query-bootstrap 95% lower bound >0. No incumbent mixing.",
+    "full5_mean_min": 0.4885,
+    "no_new_zip_for_tiny_gains": true
+  },
+  "fusion": {
+    "selection_split": "Released DEV, explicitly declared as tuning/in-sample. A is evaluated on this public split. No generalization claim.",
+    "units": 16,
+    "families": "Existing handwritten weighted CombSUM and RRF c=0/10/30/60 plus equal CombMNZ",
+    "promotion": "Require nondecreasing raw nDCG/MAP, no lower rounded band, and at least one higher .005 band; otherwise retain incumbent.",
+    "baseline_ndcg": 0.3077644440588867,
+    "baseline_map": 0.12927466380788896
+  },
+  "resources": {
+    "maximum_concurrent_jobs": 2,
+    "cpus": 4,
+    "memory_gb": 8,
+    "maximum_cv_fits": 15,
+    "maximum_final_fits": 3
+  },
+  "roles": {
+    "tree_selection": "Released TRAIN grouped by query; fixed prefixes, no outer stopping. Label-independent masks.",
+    "tree_final": "Only if strong gate clears: TRAIN+DEV, explicitly in-sample DEV.",
+    "frozen": "Existing best #283 archive, P weights and C1 recipe. Fusion changes only for a proven public grade-band improvement.",
+    "data": "Released TRAIN/DEV only; no withheld labels or benchmark identification."
+  },
+  "research": [
+    "https://lightgbm.readthedocs.io/en/v4.6.0/Parameters.html#feature_fraction",
+    "https://ieeexplore.ieee.org/document/709601"
+  ]
+}

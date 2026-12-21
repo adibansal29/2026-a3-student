@@ -1,0 +1,49 @@
+{
+  "mode": "raw_rank",
+  "params": {
+    "num_leaves": 63,
+    "learning_rate": 0.04,
+    "min_data_in_leaf": 250,
+    "lambda_l2": 20,
+    "min_gain_to_split": 0.01,
+    "feature_fraction": 0.7,
+    "feature_fraction_bynode": 0.8,
+    "bagging_fraction": 0.85,
+    "bagging_freq": 1,
+    "max_bin": 127,
+    "lambdarank_truncation_level": 30
+  },
+  "trees": 1200,
+  "seeds": [
+    0
+  ],
+  "profile": {
+    "id": "views",
+    "params": {},
+    "augmentation_copies": 1,
+    "augmentation_fraction": 0.7
+  },
+  "combination": {
+    "incumbent_submission": 267,
+    "new_weight": 0.5,
+    "common_schema": "raw_rank_minmax"
+  },
+  "fit_splits": [
+    "TRAIN",
+    "DEV"
+  ],
+  "dev_is_in_sample": true,
+  "augmentation": {
+    "copies": 1,
+    "fraction": 0.7
+  },
+  "cv_bag_folds": [
+    0,
+    1,
+    2
+  ],
+  "fresh_fit_splits": [
+    "TRAIN"
+  ],
+  "reproduction_note": "Use the TRAIN-bag fold-exclusion code in docs/C2_TRAINING_STUDY.md; this JSON describes the export, not an all-TRAIN+DEV CLI fit."
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "declared_at_utc": "2026-10-19T13:50:38.864567+00:00",
+  "purpose": "Bounded post-Part-8 prefix follow-up before Part 9",
+  "candidates": [
+    400,
+    800
+  ],
+  "primary": 400,
+  "alternative": 800,
+  "parent_model_sha256": "fbb154e16192d6cd2db88552571f7304a9236ea9cfb6e4b284c4536cfdccf84a",
+  "parent_training": "All 6000 Fold1 TRAIN queries; raw features; original Part 8 fit",
+  "real_data_training_operations": 0,
+  "prefix_start_iteration": 0,
+  "selection_basis": "After portal #150 improves B but lowers C2, try reduced capacity. Existing TRAIN CV and already-seen DEV rounding bands support a fixed 400-tree primary and 800-tree alternative; no new search.",
+  "data_roles": {
+    "fit": "Original TRAIN-only weights, no refit or preprocessing change",
+    "train_cv": "Reuse all five original TRAIN query-fold results at each prefix",
+    "dev": "Previously seen DEV metrics inform this follow-up; re-evaluate exact exports",
+    "held_out": "No rows/labels obtained; aggregate #150/#133 portal feedback informed hypothesis"
+  },
+  "promotion_gates": [
+    "Declared prefix and tree count",
+    "Bit-identical parent-prefix predictions on all TRAIN/DEV rows",
+    "Unchanged staff DEV harness",
+    "Pristine neural loader",
+    "Original package tests and smoke workflow",
+    "Prepare under 60s; 2000-candidate ranking under 2s; ZIP under 50 MB"
+  ],
+  "no_hidden_score_estimate": true,
+  "original_selection_unchanged": "configs/part8_selected.json remains frozen at 1600 trees"
+}

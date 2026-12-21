@@ -1,0 +1,20 @@
+{
+  "fold": null,
+  "params": {
+    "learning_rate": 0.05,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "max_bin": 255,
+    "lambdarank_truncation_level": 30,
+    "num_leaves": 15,
+    "min_data_in_leaf": 50,
+    "lambda_l2": 1.0
+  },
+  "trees": [
+    200
+  ],
+  "threads": 4,
+  "seed": 0,
+  "export_trees": 200
+}

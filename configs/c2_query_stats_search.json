@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "data_config": "configs/initial_baselines.json",
+  "folds": "configs/part8_train_folds.json",
+  "folds_sha256": "cdf9c95cba5688cd565c9717f44ffb7dd4b752421795b241c0fed34bd0146e19",
+  "data_cache": "/scratch/ee/btech/ee3231219/col764-a3/cache-web10k-v1",
+  "old_remote": "/scratch/ee/btech/ee3231219/col764-a3/score-recovery-20261019T202245Z",
+  "range_remote": "/scratch/ee/btech/ee3231219/col764-a3/c2-range-20261020T122418Z",
+  "purpose": "One label-free query-statistics block: clipped (value - query median) / query IQR, zero-IQR fallback to finite range. Existing raw/rank/minmax blocks retained exactly. No hidden-version simulation.",
+  "previous_remote": "/scratch/ee/btech/ee3231219/col764-a3/c2-training-20261020T140910Z",
+  "incumbent": {
+    "submission_id": 283,
+    "archive": "a3-submission-c2-training-bestcv.zip",
+    "archive_sha256": "0ac6f69f89323b2b756f1b6054eebab3776a6482dfd4c46a4a827198c004ee13",
+    "model_sha256": "2f6dd84015c2819e68ef736fc9aa16f1b2e4f09a01d1ef074be922bb324d2ad9",
+    "B": 0.6519,
+    "P": 0.4412,
+    "C2": 0.3667,
+    "cv_folds": [
+      0.47942617405013443,
+      0.49250429336029233,
+      0.48557358074631585
+    ]
+  },
+  "mode": "raw_rank_minmax_robust",
+  "profiles": [
+    {
+      "id": "robust63",
+      "params": {
+        "objective": "lambdarank",
+        "num_leaves": 63,
+        "min_data_in_leaf": 250,
+        "lambda_l2": 20
+      }
+    }
+  ],
+  "common": {
+    "learning_rate": 0.04,
+    "min_gain_to_split": 0.01,
+    "feature_fraction": 0.7,
+    "feature_fraction_bynode": 0.8,
+    "bagging_fraction": 0.85,
+    "bagging_freq": 1,
+    "max_bin": 127,
+    "lambdarank_truncation_level": 30
+  },
+  "prefixes": [
+    600,
+    1000,
+    1600
+  ],
+  "blend_new_weights": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "cv_folds": [
+    0,
+    1,
+    2
+  ],
+  "final_seeds": [
+    0,
+    1,
+    2
+  ],
+  "selection": {
+    "screen": "One predeclared family on fold0. Confirm folds1/2 only if the best feasible mixture improves matched #283. No outer stopping.",
+    "confirmation_mean_gain_floor": 0.001,
+    "positive_folds_required": 2,
+    "prefix_tolerance": 0.0005,
+    "choice": "Choose highest three-fold mean, preferring smaller prefixes within .0005. Produce a CV-selected blend and optionally the pure new family control if materially distinct. No claim of hidden C2 improvement.",
+    "B_guard": "No hard B floor, student explicitly permits a B tradeoff for overall score.",
+    "budgets": "At most seven CV fits, three final pooled fits, two concurrent 4-CPU/8GB jobs.",
+    "export_feasibility": "Mixtures use at most 600 new trees per seed; pure candidates may use 1600. Actual ZIP under 50 MB, stress rerank under 2 seconds."
+  },
+  "split_roles": {
+    "selection": "Original TRAIN query folds only; no query, document or relevance leakage.",
+    "final": "Fixed final TRAIN+DEV fit; DEV is explicitly in-sample.",
+    "frozen": "Fusion, neural weights and C1 recipe unchanged. Query-feature module adds a model-selected schema; old formats retain identical values.",
+    "hidden": "No withheld rows, labels, identification or reconstruction. Released TRAIN/DEV only."
+  },
+  "research": [
+    "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.RobustScaler.html"
+  ],
+  "maximum_cv_fits": 3,
+  "maximum_final_fits": 3,
+  "maximum_concurrent_jobs": 2,
+  "cpu_per_job": 4,
+  "memory_gb_per_job": 8
+}

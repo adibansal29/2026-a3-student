@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "out_dir": "runs/pre8-hardening-20261018T224536Z/pairwise-refinement",
+  "threads": 1,
+  "seed": 0,
+  "budget_seconds": 10800,
+  "sources": [
+    "submission/pointwise_pairwise.py",
+    "scripts/run_pairwise_trial.py",
+    "scripts/run_baselines.py",
+    "scripts/baseline_utils.py",
+    "harness/neural.py",
+    "harness/preprocessing.py",
+    "harness/metrics.py",
+    "tests/test_pairwise_weighting.py",
+    "tests/test_pairwise_trial.py"
+  ],
+  "inputs": {
+    "data/train/train.txt": "6eb3fae4e1186e1242a6520f53a98abdbcde5b926dd19a28e51239284b1d55dc",
+    "data/dev/vali.txt": "e86fb3fe7e8a5f16479da7ce04f783ae85735f17f66016786c3ffc797dd9d4db",
+    "configs/initial_baselines.json": "2e16d109b36f1d354d23fce3ec6ddebf3a82674094464d5c3bdbc7a57002f942",
+    "configs/pre8_pairwise_trials.json": "2e70f5aba41e86a9209cccddbfd4030ed892203ee79555caeadaaf75822cf5d8"
+  },
+  "jobs": [
+    {
+      "id": "wide_stable",
+      "argv": [
+        "{python}",
+        "{root}/scripts/run_pairwise_trial.py",
+        "--data-config",
+        "{root}/configs/initial_baselines.json",
+        "--options",
+        "{\"seed\": 0, \"neural\": {\"threads\": 1, \"epochs\": 40, \"patience\": 8, \"hidden\": [128, 64], \"lr\": 0.0003, \"batch_size\": 1024, \"pairs_per_query\": 300, \"pair_weighting\": \"uniform\"}}",
+        "--out",
+        "{job_dir}"
+      ],
+      "timeout_seconds": 3600,
+      "result": "metrics.json",
+      "artifacts": [
+        "pairwise_model.pt",
+        "history.json",
+        "train-scores.npy",
+        "dev-scores.npy"
+      ]
+    },
+    {
+      "id": "wide_shallow",
+      "argv": [
+        "{python}",
+        "{root}/scripts/run_pairwise_trial.py",
+        "--data-config",
+        "{root}/configs/initial_baselines.json",
+        "--options",
+        "{\"seed\": 0, \"neural\": {\"threads\": 1, \"epochs\": 30, \"patience\": 8, \"hidden\": [128], \"lr\": 0.001, \"batch_size\": 1024, \"pairs_per_query\": 300, \"pair_weighting\": \"uniform\"}}",
+        "--out",
+        "{job_dir}"
+      ],
+      "timeout_seconds": 3600,
+      "result": "metrics.json",
+      "artifacts": [
+        "pairwise_model.pt",
+        "history.json",
+        "train-scores.npy",
+        "dev-scores.npy"
+      ]
+    },
+    {
+      "id": "weighted_stable",
+      "argv": [
+        "{python}",
+        "{root}/scripts/run_pairwise_trial.py",
+        "--data-config",
+        "{root}/configs/initial_baselines.json",
+        "--options",
+        "{\"seed\": 0, \"neural\": {\"threads\": 1, \"epochs\": 40, \"patience\": 8, \"hidden\": [64], \"lr\": 0.0003, \"batch_size\": 1024, \"pairs_per_query\": 300, \"pair_weighting\": \"ndcg\"}}",
+        "--out",
+        "{job_dir}"
+      ],
+      "timeout_seconds": 3600,
+      "result": "metrics.json",
+      "artifacts": [
+        "pairwise_model.pt",
+        "history.json",
+        "train-scores.npy",
+        "dev-scores.npy"
+      ]
+    }
+  ]
+}

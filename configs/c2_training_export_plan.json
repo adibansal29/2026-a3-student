@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "timing": "Adaptive export plan after three query-view TRAIN folds, before final fits and before any new DEV/C2 evaluation. The randomized-threshold confirmation is still finishing; it remains eligible under the original selection rule.",
+  "purpose": "Retain the smaller CV-tolerance winner and the best-mean prefix of the same advancing family, without later repeating final training.",
+  "family_selection": "Unchanged: original seven-CV-fit protocol and +.001/two-positive-fold gate.",
+  "exports": ["selected smaller prefix within .0005 of the best eligible CV mean", "best eligible CV mean of that same family, only if different"],
+  "final_fits": "Three declared TRAIN+DEV seed fits, each trained to the largest prefix needed by those two already confirmed choices. GBDT prefixes use fixed learning rate and exact native slicing. No additional fits or DEV prefix tuning.",
+  "limits": {"final_fits": 3, "new_zips": 2, "maximum_rounds_per_parent": 2000},
+  "other_tracks": "Fusion, P artifacts, inference and C1 recipe unchanged from #267.",
+  "evidence": "The query-view smaller choice (1200, weight .5) has mean .4854309358668726, two positive folds; its best mean (2000, weight .25) is .4858346827189142 with three positive folds. This is TRAIN CV, not a hidden C2 result."
+}

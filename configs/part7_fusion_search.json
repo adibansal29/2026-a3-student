@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "purpose": "Part 7 tooling and TRAIN-only fusion improvement; no Part 8 model search",
+  "hypothesis": "fixed nonnegative channel weights can improve unweighted fusion on unseen queries",
+  "out_dir": "runs/p07-experiments-20261018T215258Z/fusion-search-verified",
+  "threads": 1,
+  "seed": 0,
+  "budget_seconds": 1800,
+  "source_commit": "6b6a70b0dc92a6ea56ad39dc72f42e12a355776b",
+  "sources": [
+    "scripts/experiment_runner.py",
+    "scripts/fusion_search.py",
+    "scripts/baseline_utils.py",
+    "scripts/run_baselines.py",
+    "submission/fusion.py",
+    "harness/cv.py",
+    "harness/metrics.py",
+    "harness/feature_names.py",
+    "tests/test_experiment_runner.py",
+    "tests/test_fusion_search.py",
+    "tests/test_weighted_fusion.py"
+  ],
+  "inputs": {
+    "data/train/train.txt": "6eb3fae4e1186e1242a6520f53a98abdbcde5b926dd19a28e51239284b1d55dc",
+    ".cache/part5-web10k-v1/train/manifest.json": "c5070f0e78eb7b85e929522a21a5a4703617befc096555a23e781f8e213b3136",
+    ".cache/part5-web10k-v1/train/X.npy": "e14df40e798211134854866ac385d3f706e2ebae1743ff189d2a1399f7122dc2",
+    ".cache/part5-web10k-v1/train/y.npy": "fe7a5f1685c8c87e79a65555065eca2d945b8b1becc1c197980151ff74900752",
+    ".cache/part5-web10k-v1/train/qids.npy": "6de2138a96ab7dcafd662d0b5552e34aa7017e3ad6d7e8090d07f434bedfd63d"
+  },
+  "selection": {
+    "split": "TRAIN only",
+    "query_folds": 5,
+    "seed": 0,
+    "simplex_units": 8,
+    "families": [
+      "CombSUM",
+      "RRF c=0",
+      "RRF c=10",
+      "RRF c=30",
+      "RRF c=60",
+      "equal CombMNZ"
+    ],
+    "objective": "mean query nDCG@10; MAP@10 breaks ties",
+    "outer_validation": "excluded from each fold-specific selection",
+    "DEV": "not accepted by selection worker; reporting only after policy is sealed"
+  },
+  "jobs": [
+    {
+      "id": "fusion-grid",
+      "argv": [
+        "{python}",
+        "{root}/scripts/fusion_search.py",
+        "--train-cache",
+        "{root}/.cache/part5-web10k-v1/train",
+        "--expected-source-sha256",
+        "6eb3fae4e1186e1242a6520f53a98abdbcde5b926dd19a28e51239284b1d55dc",
+        "--units",
+        "8",
+        "--folds",
+        "5",
+        "--seed",
+        "0",
+        "--out",
+        "{job_dir}"
+      ],
+      "timeout_seconds": 1500,
+      "result": "metrics.json",
+      "artifacts": [
+        "selected_policy.json",
+        "ndcg.npy",
+        "map.npy"
+      ]
+    }
+  ],
+  "implementation_note": "Same predeclared grid; policy validation compiled once per worker. Earlier run archived separately."
+}

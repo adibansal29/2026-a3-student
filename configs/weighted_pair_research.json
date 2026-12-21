@@ -1,0 +1,13 @@
+{
+  "purpose":"Test convex neural-head weighting with nested public development validation, not additional head training or teacher-score fitting",
+  "parent_protocol":"existing-means-protocol.json",
+  "subsets":[["0","1","wide"],["0","2","wide"],["1","2","wide"]],
+  "simplex_units":12,
+  "nested_folds":5,
+  "split_seed":20261021,
+  "selection":"For each 400-query DEV fold, choose one subset/weights on the other 1600 queries, then evaluate the excluded fold. Freeze the final subset/weights on all DEV only after recording the nested gains. No learned-head update, coefficient optimizer or extra architecture.",
+  "gate":{"nested_mean_ndcg_gain":0.0015,"positive_folds":4,"paired_bootstrap_lower95_gt":0,"actual_export_DEV_gain":0.002,"both_fixed_halves_positive":true,"merge_max_error":0.000005},
+  "export":"Fold fixed convex output weights into a pristine [136,136,256] staff MLP, sharing identical raw scaling and two clipping layers. Actual exported scorer must pass final gain and parity checks.",
+  "disclosure":"DEV selected parent checkpoints and earlier ensembles; this is explicitly adaptive public development, not a pristine test-set estimate. No hidden P claims before portal grading. Relevance labels evaluate combinations; parent scores are never neural training targets. Every other artifact remains #283.",
+  "budget":"273 fixed policies, zero gradient fits, one actual weighted export only if nested gate passes. No portal upload by the agent."
+}

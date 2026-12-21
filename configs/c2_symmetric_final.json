@@ -1,0 +1,42 @@
+{
+  "estimator": "CatBoostRanker",
+  "native_export": "scripts/convert_symmetric_ranker.py",
+  "mode": "raw_rank_minmax",
+  "params": {
+    "iterations": 1000,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 10.0,
+    "random_strength": 1.0,
+    "bootstrap_type": "Bernoulli",
+    "subsample": 0.8,
+    "rsm": 0.8,
+    "border_count": 128,
+    "grow_policy": "SymmetricTree",
+    "boosting_type": "Plain",
+    "thread_count": 4,
+    "allow_writing_files": false,
+    "verbose": 200,
+    "loss_function": "YetiRank"
+  },
+  "trees": 1000,
+  "seeds": [
+    0
+  ],
+  "profile": {
+    "id": "yeti-classic",
+    "params": {
+      "loss_function": "YetiRank"
+    }
+  },
+  "combination": {
+    "incumbent_submission": 283,
+    "new_weight": 0.1,
+    "common_schema": "raw_rank_minmax"
+  },
+  "fit_splits": [
+    "TRAIN",
+    "DEV"
+  ],
+  "dev_is_in_sample": true
+}

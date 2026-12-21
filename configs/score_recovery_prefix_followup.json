@@ -1,0 +1,54 @@
+{
+  "timing": "Declared after complete TRAIN CV and before final DEV reports",
+  "reason": "Primary 1000-tree CV train/validation gap remains large; export the already-tested 200-tree prefix from the same parents as a capacity alternative",
+  "new_fits": 0,
+  "max_final_parent_fits_unchanged": 6,
+  "choice": {
+    "id": "both63",
+    "mode": "raw_rank",
+    "params": {
+      "num_leaves": 63,
+      "min_data_in_leaf": 250,
+      "lambda_l2": 20,
+      "min_gain_to_split": 0.01,
+      "feature_fraction": 0.7
+    },
+    "trees": 200,
+    "folds": [
+      0.46734880291837355,
+      0.4858014828282913,
+      0.47569798990921575,
+      0.47872254730255565,
+      0.4878254969391681
+    ],
+    "mean_ndcg": 0.47907926397952083,
+    "sample_sd": 0.00822874223481967,
+    "train_mean": 0.5397574676236333,
+    "validation_train_ratio": 0.8875824656743375,
+    "fit_seconds": [
+      269.4117973931134,
+      428.45927474461496,
+      258.00317183323205,
+      502.9074838217348,
+      271.5065795276314
+    ],
+    "common": {
+      "learning_rate": 0.04,
+      "feature_fraction": 0.8,
+      "bagging_fraction": 0.85,
+      "bagging_freq": 1,
+      "max_bin": 127,
+      "lambdarank_truncation_level": 30,
+      "feature_fraction_bynode": 0.8
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "reuse_parent_family": "primary"
+  },
+  "primary_cv_train": 0.671084581560536,
+  "primary_cv_validation": 0.4854508875571975,
+  "data_roles": "Same released TRAIN+DEV final fits; no hidden labels or C2 simulator; follow-up is adaptive modeling, not unbiased testing"
+}

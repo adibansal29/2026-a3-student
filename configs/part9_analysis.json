@@ -1,0 +1,784 @@
+{
+  "version": 1,
+  "purpose": "Part 9 descriptive paired generalization analysis; no training or hidden-test reconstruction",
+  "folds": "configs/part8_train_folds.json",
+  "folds_sha256": "cdf9c95cba5688cd565c9717f44ffb7dd4b752421795b241c0fed34bd0146e19",
+  "reference": "baseline_l15_t100",
+  "models": [
+    {
+      "id": "baseline_l15_t100",
+      "trees": 100,
+      "sources": [
+        {
+          "fold": 0,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/screen/p08-screen-shard0/jobs/l15-f0/attempt-001/trial/metrics.json",
+          "metrics_sha256": "1af768bed1c9e5bf70e51eb2794e54ae9f71b53d29c6a075779d5706c8c575c1",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/screen/p08-screen-shard0/jobs/l15-f0/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "4dbfec415f13e81f3db0e4c0f58c3b14d3bb65560723df5d41957c8796e07938",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/screen/p08-screen-shard0/jobs/l15-f0/attempt-001/trial/model.txt",
+          "artifact_sha256": "d8738dd8b113d92f830b435e16d0445861ed2a616508fcf5c282f3f0329cb3d8"
+        },
+        {
+          "fold": 1,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/baseline-f1/attempt-001/trial/metrics.json",
+          "metrics_sha256": "4ebe137383c8113c296d11bb9ceff33f3042cd655256edd80b3672befc5ba925",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/baseline-f1/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "8eb6c34203c23a62d05e7519d892f918e40be0a6aac091186ac82859cd2ec241",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/baseline-f1/attempt-001/trial/model.txt",
+          "artifact_sha256": "bde65cd1ef55cf8e01e60a7bda5a11b18d5fa4921d593ddbc00fb6f059d62e24"
+        },
+        {
+          "fold": 2,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/baseline-f2/attempt-001/trial/metrics.json",
+          "metrics_sha256": "03c4ab71f6cd27994a8c5f34aa5088b6104036bee80eeeb22d0fb511f62eb852",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/baseline-f2/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "86c9377d5960bb958d1e3fff8faa061ba3403f0caf6f892e888d28da2e33af51",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/baseline-f2/attempt-001/trial/model.txt",
+          "artifact_sha256": "7f99153c7250e650f39fa7af503831046105a0843573a63abc04af5345dcc327"
+        },
+        {
+          "fold": 3,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/baseline-f3/attempt-001/trial/metrics.json",
+          "metrics_sha256": "55dd61e3109a3deea2f63880bdaead6290aa6dcf40249cb489613e373ed75449",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/baseline-f3/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "4ccf2615b1d8709b2532b5abb152ce40955a3599eec1c683890edf5811b37d68",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/baseline-f3/attempt-001/trial/model.txt",
+          "artifact_sha256": "c4f8c8e9c0cedb68a4dbe40b1b90d9a4ee4d348281aefe5a12a939d8be42bc7d"
+        },
+        {
+          "fold": 4,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/baseline-f4/attempt-001/trial/metrics.json",
+          "metrics_sha256": "2b0a52da77bac96de4d4c09f6037ea4f53e43f4fac51c8a37d90d96af56b865e",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/baseline-f4/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "909e279e3bf59e7f04b77175186b586f803a680398e8db5eeab15fb771519dad",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/baseline-f4/attempt-001/trial/model.txt",
+          "artifact_sha256": "b25d60a2e318cf0b20e7af8a71628907171347386e5fbb14b8aff17f001dfb67"
+        }
+      ]
+    },
+    {
+      "id": "l63_slow_t100",
+      "trees": 100,
+      "sources": [
+        {
+          "fold": 0,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/metrics.json",
+          "metrics_sha256": "1de890b8a9fd554a16e1356cd66e01eb2f017d81acdeaa4ee7b24c6bc711f0c6",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "4d9ef80aa729c8c713e7f3c00f55d3c2c997468585bf0e86756eff4ac56d8a72",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/model.txt",
+          "artifact_sha256": "d2d6c9a3d00217a5d6935489fa915701c11da0181a37e3fdce6b98b60146fec4"
+        },
+        {
+          "fold": 1,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/metrics.json",
+          "metrics_sha256": "b2c521b2c11bd36a1bbd21f7b1da930e89721c1a1c0e1c5aa7404c6293b9e28f",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "0f1b73a5d96856271cf91fc32bd6207b94ca508e943e970e42b0776b263ff452",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/model.txt",
+          "artifact_sha256": "c387bd7630b5f04df97abc97cadf7b051ccb3f437ea008268aa48f9762bfc388"
+        },
+        {
+          "fold": 2,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/metrics.json",
+          "metrics_sha256": "a3d966e23e98add37e5b539658b731a3d0066b4e47b7b52e3ae8f688bd0d068b",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "953177b28ed1ac6114bebbeb47742d14b34a5e79b42bda127760c6a50028fe70",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/model.txt",
+          "artifact_sha256": "d4297475c90d7c2882210043b9b1daf70fad03fb43fd0f58c35b4db5d64e14c2"
+        },
+        {
+          "fold": 3,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/metrics.json",
+          "metrics_sha256": "3dd497e16c0d8917e398d4572a31f3bf8cb472f1dfb6562e821b88a768ea367e",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "9f718a15164e543aecb3d692563f374d9dd6b1b3735d157f82d55816f1d91643",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/model.txt",
+          "artifact_sha256": "2ce46d07c173e746700eb187b0119d9e3b463b5f94598f410f89111bf6390b47"
+        },
+        {
+          "fold": 4,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/metrics.json",
+          "metrics_sha256": "4a2c19d4046e49ef3fb6f38a52852e7350ccf43634b5d5a2102d399c6ffc8755",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "b10d13143162778ceca7cd1fbb6ad014f8d37bffdca8d833398c5203f69c7985",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/model.txt",
+          "artifact_sha256": "e5be768df696c39cec04efd15b98abd39977e94caab3cd0f06dcae784e68a49b"
+        }
+      ]
+    },
+    {
+      "id": "l63_slow_t200",
+      "trees": 200,
+      "sources": [
+        {
+          "fold": 0,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/metrics.json",
+          "metrics_sha256": "1de890b8a9fd554a16e1356cd66e01eb2f017d81acdeaa4ee7b24c6bc711f0c6",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "4d9ef80aa729c8c713e7f3c00f55d3c2c997468585bf0e86756eff4ac56d8a72",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/model.txt",
+          "artifact_sha256": "d2d6c9a3d00217a5d6935489fa915701c11da0181a37e3fdce6b98b60146fec4"
+        },
+        {
+          "fold": 1,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/metrics.json",
+          "metrics_sha256": "b2c521b2c11bd36a1bbd21f7b1da930e89721c1a1c0e1c5aa7404c6293b9e28f",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "0f1b73a5d96856271cf91fc32bd6207b94ca508e943e970e42b0776b263ff452",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/model.txt",
+          "artifact_sha256": "c387bd7630b5f04df97abc97cadf7b051ccb3f437ea008268aa48f9762bfc388"
+        },
+        {
+          "fold": 2,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/metrics.json",
+          "metrics_sha256": "a3d966e23e98add37e5b539658b731a3d0066b4e47b7b52e3ae8f688bd0d068b",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "953177b28ed1ac6114bebbeb47742d14b34a5e79b42bda127760c6a50028fe70",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/model.txt",
+          "artifact_sha256": "d4297475c90d7c2882210043b9b1daf70fad03fb43fd0f58c35b4db5d64e14c2"
+        },
+        {
+          "fold": 3,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/metrics.json",
+          "metrics_sha256": "3dd497e16c0d8917e398d4572a31f3bf8cb472f1dfb6562e821b88a768ea367e",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "9f718a15164e543aecb3d692563f374d9dd6b1b3735d157f82d55816f1d91643",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/model.txt",
+          "artifact_sha256": "2ce46d07c173e746700eb187b0119d9e3b463b5f94598f410f89111bf6390b47"
+        },
+        {
+          "fold": 4,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/metrics.json",
+          "metrics_sha256": "4a2c19d4046e49ef3fb6f38a52852e7350ccf43634b5d5a2102d399c6ffc8755",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "b10d13143162778ceca7cd1fbb6ad014f8d37bffdca8d833398c5203f69c7985",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/model.txt",
+          "artifact_sha256": "e5be768df696c39cec04efd15b98abd39977e94caab3cd0f06dcae784e68a49b"
+        }
+      ]
+    },
+    {
+      "id": "l63_slow_t400",
+      "trees": 400,
+      "sources": [
+        {
+          "fold": 0,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/metrics.json",
+          "metrics_sha256": "1de890b8a9fd554a16e1356cd66e01eb2f017d81acdeaa4ee7b24c6bc711f0c6",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "4d9ef80aa729c8c713e7f3c00f55d3c2c997468585bf0e86756eff4ac56d8a72",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/model.txt",
+          "artifact_sha256": "d2d6c9a3d00217a5d6935489fa915701c11da0181a37e3fdce6b98b60146fec4"
+        },
+        {
+          "fold": 1,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/metrics.json",
+          "metrics_sha256": "b2c521b2c11bd36a1bbd21f7b1da930e89721c1a1c0e1c5aa7404c6293b9e28f",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "0f1b73a5d96856271cf91fc32bd6207b94ca508e943e970e42b0776b263ff452",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/model.txt",
+          "artifact_sha256": "c387bd7630b5f04df97abc97cadf7b051ccb3f437ea008268aa48f9762bfc388"
+        },
+        {
+          "fold": 2,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/metrics.json",
+          "metrics_sha256": "a3d966e23e98add37e5b539658b731a3d0066b4e47b7b52e3ae8f688bd0d068b",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "953177b28ed1ac6114bebbeb47742d14b34a5e79b42bda127760c6a50028fe70",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/model.txt",
+          "artifact_sha256": "d4297475c90d7c2882210043b9b1daf70fad03fb43fd0f58c35b4db5d64e14c2"
+        },
+        {
+          "fold": 3,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/metrics.json",
+          "metrics_sha256": "3dd497e16c0d8917e398d4572a31f3bf8cb472f1dfb6562e821b88a768ea367e",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "9f718a15164e543aecb3d692563f374d9dd6b1b3735d157f82d55816f1d91643",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/model.txt",
+          "artifact_sha256": "2ce46d07c173e746700eb187b0119d9e3b463b5f94598f410f89111bf6390b47"
+        },
+        {
+          "fold": 4,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/metrics.json",
+          "metrics_sha256": "4a2c19d4046e49ef3fb6f38a52852e7350ccf43634b5d5a2102d399c6ffc8755",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "b10d13143162778ceca7cd1fbb6ad014f8d37bffdca8d833398c5203f69c7985",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/model.txt",
+          "artifact_sha256": "e5be768df696c39cec04efd15b98abd39977e94caab3cd0f06dcae784e68a49b"
+        }
+      ]
+    },
+    {
+      "id": "l63_slow_t800",
+      "trees": 800,
+      "sources": [
+        {
+          "fold": 0,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/metrics.json",
+          "metrics_sha256": "1de890b8a9fd554a16e1356cd66e01eb2f017d81acdeaa4ee7b24c6bc711f0c6",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "4d9ef80aa729c8c713e7f3c00f55d3c2c997468585bf0e86756eff4ac56d8a72",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/model.txt",
+          "artifact_sha256": "d2d6c9a3d00217a5d6935489fa915701c11da0181a37e3fdce6b98b60146fec4"
+        },
+        {
+          "fold": 1,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/metrics.json",
+          "metrics_sha256": "b2c521b2c11bd36a1bbd21f7b1da930e89721c1a1c0e1c5aa7404c6293b9e28f",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "0f1b73a5d96856271cf91fc32bd6207b94ca508e943e970e42b0776b263ff452",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/model.txt",
+          "artifact_sha256": "c387bd7630b5f04df97abc97cadf7b051ccb3f437ea008268aa48f9762bfc388"
+        },
+        {
+          "fold": 2,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/metrics.json",
+          "metrics_sha256": "a3d966e23e98add37e5b539658b731a3d0066b4e47b7b52e3ae8f688bd0d068b",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "953177b28ed1ac6114bebbeb47742d14b34a5e79b42bda127760c6a50028fe70",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/model.txt",
+          "artifact_sha256": "d4297475c90d7c2882210043b9b1daf70fad03fb43fd0f58c35b4db5d64e14c2"
+        },
+        {
+          "fold": 3,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/metrics.json",
+          "metrics_sha256": "3dd497e16c0d8917e398d4572a31f3bf8cb472f1dfb6562e821b88a768ea367e",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "9f718a15164e543aecb3d692563f374d9dd6b1b3735d157f82d55816f1d91643",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/model.txt",
+          "artifact_sha256": "2ce46d07c173e746700eb187b0119d9e3b463b5f94598f410f89111bf6390b47"
+        },
+        {
+          "fold": 4,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/metrics.json",
+          "metrics_sha256": "4a2c19d4046e49ef3fb6f38a52852e7350ccf43634b5d5a2102d399c6ffc8755",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "b10d13143162778ceca7cd1fbb6ad014f8d37bffdca8d833398c5203f69c7985",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/model.txt",
+          "artifact_sha256": "e5be768df696c39cec04efd15b98abd39977e94caab3cd0f06dcae784e68a49b"
+        }
+      ]
+    },
+    {
+      "id": "l63_slow_t1200",
+      "trees": 1200,
+      "sources": [
+        {
+          "fold": 0,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/metrics.json",
+          "metrics_sha256": "1de890b8a9fd554a16e1356cd66e01eb2f017d81acdeaa4ee7b24c6bc711f0c6",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "4d9ef80aa729c8c713e7f3c00f55d3c2c997468585bf0e86756eff4ac56d8a72",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/model.txt",
+          "artifact_sha256": "d2d6c9a3d00217a5d6935489fa915701c11da0181a37e3fdce6b98b60146fec4"
+        },
+        {
+          "fold": 1,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/metrics.json",
+          "metrics_sha256": "b2c521b2c11bd36a1bbd21f7b1da930e89721c1a1c0e1c5aa7404c6293b9e28f",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "0f1b73a5d96856271cf91fc32bd6207b94ca508e943e970e42b0776b263ff452",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/model.txt",
+          "artifact_sha256": "c387bd7630b5f04df97abc97cadf7b051ccb3f437ea008268aa48f9762bfc388"
+        },
+        {
+          "fold": 2,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/metrics.json",
+          "metrics_sha256": "a3d966e23e98add37e5b539658b731a3d0066b4e47b7b52e3ae8f688bd0d068b",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "953177b28ed1ac6114bebbeb47742d14b34a5e79b42bda127760c6a50028fe70",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/model.txt",
+          "artifact_sha256": "d4297475c90d7c2882210043b9b1daf70fad03fb43fd0f58c35b4db5d64e14c2"
+        },
+        {
+          "fold": 3,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/metrics.json",
+          "metrics_sha256": "3dd497e16c0d8917e398d4572a31f3bf8cb472f1dfb6562e821b88a768ea367e",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "9f718a15164e543aecb3d692563f374d9dd6b1b3735d157f82d55816f1d91643",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/model.txt",
+          "artifact_sha256": "2ce46d07c173e746700eb187b0119d9e3b463b5f94598f410f89111bf6390b47"
+        },
+        {
+          "fold": 4,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/metrics.json",
+          "metrics_sha256": "4a2c19d4046e49ef3fb6f38a52852e7350ccf43634b5d5a2102d399c6ffc8755",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "b10d13143162778ceca7cd1fbb6ad014f8d37bffdca8d833398c5203f69c7985",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/model.txt",
+          "artifact_sha256": "e5be768df696c39cec04efd15b98abd39977e94caab3cd0f06dcae784e68a49b"
+        }
+      ]
+    },
+    {
+      "id": "l63_slow_t1600",
+      "trees": 1600,
+      "sources": [
+        {
+          "fold": 0,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/metrics.json",
+          "metrics_sha256": "1de890b8a9fd554a16e1356cd66e01eb2f017d81acdeaa4ee7b24c6bc711f0c6",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "4d9ef80aa729c8c713e7f3c00f55d3c2c997468585bf0e86756eff4ac56d8a72",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/model.txt",
+          "artifact_sha256": "d2d6c9a3d00217a5d6935489fa915701c11da0181a37e3fdce6b98b60146fec4"
+        },
+        {
+          "fold": 1,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/metrics.json",
+          "metrics_sha256": "b2c521b2c11bd36a1bbd21f7b1da930e89721c1a1c0e1c5aa7404c6293b9e28f",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "0f1b73a5d96856271cf91fc32bd6207b94ca508e943e970e42b0776b263ff452",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/model.txt",
+          "artifact_sha256": "c387bd7630b5f04df97abc97cadf7b051ccb3f437ea008268aa48f9762bfc388"
+        },
+        {
+          "fold": 2,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/metrics.json",
+          "metrics_sha256": "a3d966e23e98add37e5b539658b731a3d0066b4e47b7b52e3ae8f688bd0d068b",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "953177b28ed1ac6114bebbeb47742d14b34a5e79b42bda127760c6a50028fe70",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/model.txt",
+          "artifact_sha256": "d4297475c90d7c2882210043b9b1daf70fad03fb43fd0f58c35b4db5d64e14c2"
+        },
+        {
+          "fold": 3,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/metrics.json",
+          "metrics_sha256": "3dd497e16c0d8917e398d4572a31f3bf8cb472f1dfb6562e821b88a768ea367e",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "9f718a15164e543aecb3d692563f374d9dd6b1b3735d157f82d55816f1d91643",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/model.txt",
+          "artifact_sha256": "2ce46d07c173e746700eb187b0119d9e3b463b5f94598f410f89111bf6390b47"
+        },
+        {
+          "fold": 4,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/metrics.json",
+          "metrics_sha256": "4a2c19d4046e49ef3fb6f38a52852e7350ccf43634b5d5a2102d399c6ffc8755",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "b10d13143162778ceca7cd1fbb6ad014f8d37bffdca8d833398c5203f69c7985",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/model.txt",
+          "artifact_sha256": "e5be768df696c39cec04efd15b98abd39977e94caab3cd0f06dcae784e68a49b"
+        }
+      ]
+    },
+    {
+      "id": "l63_slow_t2400",
+      "trees": 2400,
+      "sources": [
+        {
+          "fold": 0,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/metrics.json",
+          "metrics_sha256": "1de890b8a9fd554a16e1356cd66e01eb2f017d81acdeaa4ee7b24c6bc711f0c6",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "4d9ef80aa729c8c713e7f3c00f55d3c2c997468585bf0e86756eff4ac56d8a72",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l63_slow-f0/attempt-001/trial/model.txt",
+          "artifact_sha256": "d2d6c9a3d00217a5d6935489fa915701c11da0181a37e3fdce6b98b60146fec4"
+        },
+        {
+          "fold": 1,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/metrics.json",
+          "metrics_sha256": "b2c521b2c11bd36a1bbd21f7b1da930e89721c1a1c0e1c5aa7404c6293b9e28f",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "0f1b73a5d96856271cf91fc32bd6207b94ca508e943e970e42b0776b263ff452",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f1/attempt-001/trial/model.txt",
+          "artifact_sha256": "c387bd7630b5f04df97abc97cadf7b051ccb3f437ea008268aa48f9762bfc388"
+        },
+        {
+          "fold": 2,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/metrics.json",
+          "metrics_sha256": "a3d966e23e98add37e5b539658b731a3d0066b4e47b7b52e3ae8f688bd0d068b",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "953177b28ed1ac6114bebbeb47742d14b34a5e79b42bda127760c6a50028fe70",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f2/attempt-001/trial/model.txt",
+          "artifact_sha256": "d4297475c90d7c2882210043b9b1daf70fad03fb43fd0f58c35b4db5d64e14c2"
+        },
+        {
+          "fold": 3,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/metrics.json",
+          "metrics_sha256": "3dd497e16c0d8917e398d4572a31f3bf8cb472f1dfb6562e821b88a768ea367e",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "9f718a15164e543aecb3d692563f374d9dd6b1b3735d157f82d55816f1d91643",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l63_slow-f3/attempt-001/trial/model.txt",
+          "artifact_sha256": "2ce46d07c173e746700eb187b0119d9e3b463b5f94598f410f89111bf6390b47"
+        },
+        {
+          "fold": 4,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/metrics.json",
+          "metrics_sha256": "4a2c19d4046e49ef3fb6f38a52852e7350ccf43634b5d5a2102d399c6ffc8755",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "b10d13143162778ceca7cd1fbb6ad014f8d37bffdca8d833398c5203f69c7985",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l63_slow-f4/attempt-001/trial/model.txt",
+          "artifact_sha256": "e5be768df696c39cec04efd15b98abd39977e94caab3cd0f06dcae784e68a49b"
+        }
+      ]
+    },
+    {
+      "id": "l127_t100",
+      "trees": 100,
+      "sources": [
+        {
+          "fold": 0,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/metrics.json",
+          "metrics_sha256": "77a72810f6ca5bb56eeabeaa5ade4cba7bba733a3edad88220363bfd99a89597",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "54a0b0a4e9e3948bae19bb5710f52b474d8562749bc3d3ccf7f77905967b9db3",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/model.txt",
+          "artifact_sha256": "73859b6aa88bce1a678ed3ec9a001a35bee53f0f894a32336ff9049352b1b285"
+        },
+        {
+          "fold": 1,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/metrics.json",
+          "metrics_sha256": "2f7106254b6f9e3f64bc21029e862a24b94e14fc2589beb31d154792e4ac06cb",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "eb7698098edf68a30e96e9b970459a72b4664c88aa41f40d245930c78bf6d202",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/model.txt",
+          "artifact_sha256": "77e2fc0fcceda9f26fc3df5cd6eea9e156efb6423c7544b11e9b0db3d482a046"
+        },
+        {
+          "fold": 2,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/metrics.json",
+          "metrics_sha256": "b96ed811eb398ba6f4dec4a82644101180bf6f37218240294d0e46d2fba75de7",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "9243c2f80f6e07a30a1043cdda39dfb0cd90bf8cd975920500954fa43464f1e4",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/model.txt",
+          "artifact_sha256": "166b7c1d053d2af6849130f99f8a62550688e1e1c7301e25cfdd8e4b052b17fb"
+        },
+        {
+          "fold": 3,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/metrics.json",
+          "metrics_sha256": "2fe8429cd63cceebc897f9788ece6a71a14ce4750641ce2cca158d06fdd828d7",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "5bc8cc13b359667f4971521cb0167211e0b3ed7260283fb2966e27d692763a91",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/model.txt",
+          "artifact_sha256": "2b541794010fda90a33e8dca4f237d7dab4331d292182454f8283013c7986808"
+        },
+        {
+          "fold": 4,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/metrics.json",
+          "metrics_sha256": "6deb77d392636525c352e28b86582e1957ea5f48d93844b8dc58914913250fdc",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "ba9ddcb1d72805109f2e961451a4248bf9ca7279d302cf4c82c685379345871a",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/model.txt",
+          "artifact_sha256": "32e6184ab696fcc3f712f5f79209cf9a809e4d9490afdb2ffd38f32df5e952ec"
+        }
+      ]
+    },
+    {
+      "id": "l127_t200",
+      "trees": 200,
+      "sources": [
+        {
+          "fold": 0,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/metrics.json",
+          "metrics_sha256": "77a72810f6ca5bb56eeabeaa5ade4cba7bba733a3edad88220363bfd99a89597",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "54a0b0a4e9e3948bae19bb5710f52b474d8562749bc3d3ccf7f77905967b9db3",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/model.txt",
+          "artifact_sha256": "73859b6aa88bce1a678ed3ec9a001a35bee53f0f894a32336ff9049352b1b285"
+        },
+        {
+          "fold": 1,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/metrics.json",
+          "metrics_sha256": "2f7106254b6f9e3f64bc21029e862a24b94e14fc2589beb31d154792e4ac06cb",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "eb7698098edf68a30e96e9b970459a72b4664c88aa41f40d245930c78bf6d202",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/model.txt",
+          "artifact_sha256": "77e2fc0fcceda9f26fc3df5cd6eea9e156efb6423c7544b11e9b0db3d482a046"
+        },
+        {
+          "fold": 2,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/metrics.json",
+          "metrics_sha256": "b96ed811eb398ba6f4dec4a82644101180bf6f37218240294d0e46d2fba75de7",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "9243c2f80f6e07a30a1043cdda39dfb0cd90bf8cd975920500954fa43464f1e4",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/model.txt",
+          "artifact_sha256": "166b7c1d053d2af6849130f99f8a62550688e1e1c7301e25cfdd8e4b052b17fb"
+        },
+        {
+          "fold": 3,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/metrics.json",
+          "metrics_sha256": "2fe8429cd63cceebc897f9788ece6a71a14ce4750641ce2cca158d06fdd828d7",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "5bc8cc13b359667f4971521cb0167211e0b3ed7260283fb2966e27d692763a91",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/model.txt",
+          "artifact_sha256": "2b541794010fda90a33e8dca4f237d7dab4331d292182454f8283013c7986808"
+        },
+        {
+          "fold": 4,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/metrics.json",
+          "metrics_sha256": "6deb77d392636525c352e28b86582e1957ea5f48d93844b8dc58914913250fdc",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "ba9ddcb1d72805109f2e961451a4248bf9ca7279d302cf4c82c685379345871a",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/model.txt",
+          "artifact_sha256": "32e6184ab696fcc3f712f5f79209cf9a809e4d9490afdb2ffd38f32df5e952ec"
+        }
+      ]
+    },
+    {
+      "id": "l127_t400",
+      "trees": 400,
+      "sources": [
+        {
+          "fold": 0,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/metrics.json",
+          "metrics_sha256": "77a72810f6ca5bb56eeabeaa5ade4cba7bba733a3edad88220363bfd99a89597",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "54a0b0a4e9e3948bae19bb5710f52b474d8562749bc3d3ccf7f77905967b9db3",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/model.txt",
+          "artifact_sha256": "73859b6aa88bce1a678ed3ec9a001a35bee53f0f894a32336ff9049352b1b285"
+        },
+        {
+          "fold": 1,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/metrics.json",
+          "metrics_sha256": "2f7106254b6f9e3f64bc21029e862a24b94e14fc2589beb31d154792e4ac06cb",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "eb7698098edf68a30e96e9b970459a72b4664c88aa41f40d245930c78bf6d202",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/model.txt",
+          "artifact_sha256": "77e2fc0fcceda9f26fc3df5cd6eea9e156efb6423c7544b11e9b0db3d482a046"
+        },
+        {
+          "fold": 2,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/metrics.json",
+          "metrics_sha256": "b96ed811eb398ba6f4dec4a82644101180bf6f37218240294d0e46d2fba75de7",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "9243c2f80f6e07a30a1043cdda39dfb0cd90bf8cd975920500954fa43464f1e4",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/model.txt",
+          "artifact_sha256": "166b7c1d053d2af6849130f99f8a62550688e1e1c7301e25cfdd8e4b052b17fb"
+        },
+        {
+          "fold": 3,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/metrics.json",
+          "metrics_sha256": "2fe8429cd63cceebc897f9788ece6a71a14ce4750641ce2cca158d06fdd828d7",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "5bc8cc13b359667f4971521cb0167211e0b3ed7260283fb2966e27d692763a91",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/model.txt",
+          "artifact_sha256": "2b541794010fda90a33e8dca4f237d7dab4331d292182454f8283013c7986808"
+        },
+        {
+          "fold": 4,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/metrics.json",
+          "metrics_sha256": "6deb77d392636525c352e28b86582e1957ea5f48d93844b8dc58914913250fdc",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "ba9ddcb1d72805109f2e961451a4248bf9ca7279d302cf4c82c685379345871a",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/model.txt",
+          "artifact_sha256": "32e6184ab696fcc3f712f5f79209cf9a809e4d9490afdb2ffd38f32df5e952ec"
+        }
+      ]
+    },
+    {
+      "id": "l127_t800",
+      "trees": 800,
+      "sources": [
+        {
+          "fold": 0,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/metrics.json",
+          "metrics_sha256": "77a72810f6ca5bb56eeabeaa5ade4cba7bba733a3edad88220363bfd99a89597",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "54a0b0a4e9e3948bae19bb5710f52b474d8562749bc3d3ccf7f77905967b9db3",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/model.txt",
+          "artifact_sha256": "73859b6aa88bce1a678ed3ec9a001a35bee53f0f894a32336ff9049352b1b285"
+        },
+        {
+          "fold": 1,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/metrics.json",
+          "metrics_sha256": "2f7106254b6f9e3f64bc21029e862a24b94e14fc2589beb31d154792e4ac06cb",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "eb7698098edf68a30e96e9b970459a72b4664c88aa41f40d245930c78bf6d202",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/model.txt",
+          "artifact_sha256": "77e2fc0fcceda9f26fc3df5cd6eea9e156efb6423c7544b11e9b0db3d482a046"
+        },
+        {
+          "fold": 2,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/metrics.json",
+          "metrics_sha256": "b96ed811eb398ba6f4dec4a82644101180bf6f37218240294d0e46d2fba75de7",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "9243c2f80f6e07a30a1043cdda39dfb0cd90bf8cd975920500954fa43464f1e4",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/model.txt",
+          "artifact_sha256": "166b7c1d053d2af6849130f99f8a62550688e1e1c7301e25cfdd8e4b052b17fb"
+        },
+        {
+          "fold": 3,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/metrics.json",
+          "metrics_sha256": "2fe8429cd63cceebc897f9788ece6a71a14ce4750641ce2cca158d06fdd828d7",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "5bc8cc13b359667f4971521cb0167211e0b3ed7260283fb2966e27d692763a91",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/model.txt",
+          "artifact_sha256": "2b541794010fda90a33e8dca4f237d7dab4331d292182454f8283013c7986808"
+        },
+        {
+          "fold": 4,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/metrics.json",
+          "metrics_sha256": "6deb77d392636525c352e28b86582e1957ea5f48d93844b8dc58914913250fdc",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "ba9ddcb1d72805109f2e961451a4248bf9ca7279d302cf4c82c685379345871a",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/model.txt",
+          "artifact_sha256": "32e6184ab696fcc3f712f5f79209cf9a809e4d9490afdb2ffd38f32df5e952ec"
+        }
+      ]
+    },
+    {
+      "id": "l127_t1200",
+      "trees": 1200,
+      "sources": [
+        {
+          "fold": 0,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/metrics.json",
+          "metrics_sha256": "77a72810f6ca5bb56eeabeaa5ade4cba7bba733a3edad88220363bfd99a89597",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "54a0b0a4e9e3948bae19bb5710f52b474d8562749bc3d3ccf7f77905967b9db3",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/model.txt",
+          "artifact_sha256": "73859b6aa88bce1a678ed3ec9a001a35bee53f0f894a32336ff9049352b1b285"
+        },
+        {
+          "fold": 1,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/metrics.json",
+          "metrics_sha256": "2f7106254b6f9e3f64bc21029e862a24b94e14fc2589beb31d154792e4ac06cb",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "eb7698098edf68a30e96e9b970459a72b4664c88aa41f40d245930c78bf6d202",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/model.txt",
+          "artifact_sha256": "77e2fc0fcceda9f26fc3df5cd6eea9e156efb6423c7544b11e9b0db3d482a046"
+        },
+        {
+          "fold": 2,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/metrics.json",
+          "metrics_sha256": "b96ed811eb398ba6f4dec4a82644101180bf6f37218240294d0e46d2fba75de7",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "9243c2f80f6e07a30a1043cdda39dfb0cd90bf8cd975920500954fa43464f1e4",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/model.txt",
+          "artifact_sha256": "166b7c1d053d2af6849130f99f8a62550688e1e1c7301e25cfdd8e4b052b17fb"
+        },
+        {
+          "fold": 3,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/metrics.json",
+          "metrics_sha256": "2fe8429cd63cceebc897f9788ece6a71a14ce4750641ce2cca158d06fdd828d7",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "5bc8cc13b359667f4971521cb0167211e0b3ed7260283fb2966e27d692763a91",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/model.txt",
+          "artifact_sha256": "2b541794010fda90a33e8dca4f237d7dab4331d292182454f8283013c7986808"
+        },
+        {
+          "fold": 4,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/metrics.json",
+          "metrics_sha256": "6deb77d392636525c352e28b86582e1957ea5f48d93844b8dc58914913250fdc",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "ba9ddcb1d72805109f2e961451a4248bf9ca7279d302cf4c82c685379345871a",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/model.txt",
+          "artifact_sha256": "32e6184ab696fcc3f712f5f79209cf9a809e4d9490afdb2ffd38f32df5e952ec"
+        }
+      ]
+    },
+    {
+      "id": "l127_t1600",
+      "trees": 1600,
+      "sources": [
+        {
+          "fold": 0,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/metrics.json",
+          "metrics_sha256": "77a72810f6ca5bb56eeabeaa5ade4cba7bba733a3edad88220363bfd99a89597",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "54a0b0a4e9e3948bae19bb5710f52b474d8562749bc3d3ccf7f77905967b9db3",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/model.txt",
+          "artifact_sha256": "73859b6aa88bce1a678ed3ec9a001a35bee53f0f894a32336ff9049352b1b285"
+        },
+        {
+          "fold": 1,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/metrics.json",
+          "metrics_sha256": "2f7106254b6f9e3f64bc21029e862a24b94e14fc2589beb31d154792e4ac06cb",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "eb7698098edf68a30e96e9b970459a72b4664c88aa41f40d245930c78bf6d202",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/model.txt",
+          "artifact_sha256": "77e2fc0fcceda9f26fc3df5cd6eea9e156efb6423c7544b11e9b0db3d482a046"
+        },
+        {
+          "fold": 2,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/metrics.json",
+          "metrics_sha256": "b96ed811eb398ba6f4dec4a82644101180bf6f37218240294d0e46d2fba75de7",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "9243c2f80f6e07a30a1043cdda39dfb0cd90bf8cd975920500954fa43464f1e4",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/model.txt",
+          "artifact_sha256": "166b7c1d053d2af6849130f99f8a62550688e1e1c7301e25cfdd8e4b052b17fb"
+        },
+        {
+          "fold": 3,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/metrics.json",
+          "metrics_sha256": "2fe8429cd63cceebc897f9788ece6a71a14ce4750641ce2cca158d06fdd828d7",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "5bc8cc13b359667f4971521cb0167211e0b3ed7260283fb2966e27d692763a91",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/model.txt",
+          "artifact_sha256": "2b541794010fda90a33e8dca4f237d7dab4331d292182454f8283013c7986808"
+        },
+        {
+          "fold": 4,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/metrics.json",
+          "metrics_sha256": "6deb77d392636525c352e28b86582e1957ea5f48d93844b8dc58914913250fdc",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "ba9ddcb1d72805109f2e961451a4248bf9ca7279d302cf4c82c685379345871a",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/model.txt",
+          "artifact_sha256": "32e6184ab696fcc3f712f5f79209cf9a809e4d9490afdb2ffd38f32df5e952ec"
+        }
+      ]
+    },
+    {
+      "id": "l127_t2400",
+      "trees": 2400,
+      "sources": [
+        {
+          "fold": 0,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/metrics.json",
+          "metrics_sha256": "77a72810f6ca5bb56eeabeaa5ade4cba7bba733a3edad88220363bfd99a89597",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "54a0b0a4e9e3948bae19bb5710f52b474d8562749bc3d3ccf7f77905967b9db3",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/extend/p08-extend-shard0/jobs/l127-f0/attempt-001/trial/model.txt",
+          "artifact_sha256": "73859b6aa88bce1a678ed3ec9a001a35bee53f0f894a32336ff9049352b1b285"
+        },
+        {
+          "fold": 1,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/metrics.json",
+          "metrics_sha256": "2f7106254b6f9e3f64bc21029e862a24b94e14fc2589beb31d154792e4ac06cb",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "eb7698098edf68a30e96e9b970459a72b4664c88aa41f40d245930c78bf6d202",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f1/attempt-001/trial/model.txt",
+          "artifact_sha256": "77e2fc0fcceda9f26fc3df5cd6eea9e156efb6423c7544b11e9b0db3d482a046"
+        },
+        {
+          "fold": 2,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/metrics.json",
+          "metrics_sha256": "b96ed811eb398ba6f4dec4a82644101180bf6f37218240294d0e46d2fba75de7",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "9243c2f80f6e07a30a1043cdda39dfb0cd90bf8cd975920500954fa43464f1e4",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f2/attempt-001/trial/model.txt",
+          "artifact_sha256": "166b7c1d053d2af6849130f99f8a62550688e1e1c7301e25cfdd8e4b052b17fb"
+        },
+        {
+          "fold": 3,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/metrics.json",
+          "metrics_sha256": "2fe8429cd63cceebc897f9788ece6a71a14ce4750641ce2cca158d06fdd828d7",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "5bc8cc13b359667f4971521cb0167211e0b3ed7260283fb2966e27d692763a91",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard0/jobs/l127-f3/attempt-001/trial/model.txt",
+          "artifact_sha256": "2b541794010fda90a33e8dca4f237d7dab4331d292182454f8283013c7986808"
+        },
+        {
+          "fold": 4,
+          "metrics": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/metrics.json",
+          "metrics_sha256": "6deb77d392636525c352e28b86582e1957ea5f48d93844b8dc58914913250fdc",
+          "per_query": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/validation-per-query.json",
+          "per_query_sha256": "ba9ddcb1d72805109f2e961451a4248bf9ca7279d302cf4c82c685379345871a",
+          "artifact": "runs/p08-lambdamart-20261019T094857Z/remote/cv/p08-cv-shard1/jobs/l127-f4/attempt-001/trial/model.txt",
+          "artifact_sha256": "32e6184ab696fcc3f712f5f79209cf9a809e4d9490afdb2ffd38f32df5e952ec"
+        }
+      ]
+    }
+  ],
+  "diagnostic_models": [
+    "baseline_l15_t100",
+    "l63_slow_t400",
+    "l63_slow_t800",
+    "l63_slow_t1600",
+    "l127_t400"
+  ],
+  "selection_note": "Original TRAIN-CV local accuracy winner remains 63 leaves / 1600 trees. #133 is the best observed competition incumbent. No automatic artifact promotion from these analyses.",
+  "new_fits_budget": 0,
+  "data_policy": "Permitted TRAIN profiles and OOF metrics; DEV query examples are reporting only and already-seen. Aggregate portal scores reported separately; no hidden rows or labels."
+}

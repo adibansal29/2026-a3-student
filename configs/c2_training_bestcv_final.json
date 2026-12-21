@@ -1,0 +1,46 @@
+{
+  "mode": "raw_rank",
+  "params": {
+    "num_leaves": 63,
+    "learning_rate": 0.04,
+    "min_data_in_leaf": 250,
+    "lambda_l2": 20,
+    "min_gain_to_split": 0.01,
+    "feature_fraction": 0.7,
+    "feature_fraction_bynode": 0.8,
+    "bagging_fraction": 0.85,
+    "bagging_freq": 1,
+    "max_bin": 127,
+    "lambdarank_truncation_level": 30
+  },
+  "trees": 2000,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "profile": {
+    "id": "views",
+    "params": {},
+    "augmentation_copies": 1,
+    "augmentation_fraction": 0.7
+  },
+  "combination": {
+    "incumbent_submission": 267,
+    "new_weight": 0.25,
+    "common_schema": "raw_rank_minmax"
+  },
+  "fit_splits": [
+    "TRAIN",
+    "DEV"
+  ],
+  "dev_is_in_sample": true,
+  "augmentation": {
+    "copies": 1,
+    "fraction": 0.7
+  },
+  "fresh_fit_splits": [
+    "TRAIN",
+    "DEV"
+  ]
+}

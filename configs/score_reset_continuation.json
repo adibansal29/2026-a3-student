@@ -1,0 +1,12 @@
+{
+  "purpose":"One bounded continuation of the retained strong P model; avoid replacing it with the weaker fresh two-head architecture",
+  "parent_sha256":"068adb913cc879cf6f690cb0376166660aa7e6c458593fc25af2ba0bd1bc85a5",
+  "training":{"epochs":6,"queries_per_batch":8,"lr":0.0003,"pairs_per_query":300,"metric_weight":0.5,"top_fraction":0.5,"top_k":20,"fixed_epochs":true,"seed":0},
+  "initialization":"Exact retained [136,136,256] P weights and TRAIN affine standardizer; first two clipping layers frozen; only learned head/output continue; never mutate parent",
+  "halves_seed":20261021,
+  "split":"Sort 2000 released DEV qids, permute with fixed halves_seed and split into two 1000-query halves. Control continues on TRAIN only and evaluates all DEV. For each held-out DEV half, a separate continuation fits TRAIN plus only the other DEV half. No checkpoint selection or epoch search.",
+  "promotion":{"min_mean_gain_over_parent":0.0025,"both_halves_positive":true,"paired_query_bootstrap_lower_95_gt":0,"min_crossfit_gain_over_train_only_for_pooled_export":0.0015},
+  "choice":"If TRAIN-only passes its gate and crossfit does not beat it by .0015, retain that TRAIN-only continuation. Otherwise permit one fixed final TRAIN+DEV continuation only if crossfit independently passes all gates. If neither qualifies, retain original P and stop this round without a ZIP.",
+  "budget":{"control_fits":1,"crossfit_fits":2,"conditional_final_fits":1,"concurrent_jobs":2,"cpus":4,"ram_gb":8,"minutes_per_job":20},
+  "disclosure":"Prior parent selected checkpoints and architectures on all DEV, so this is adaptive public development, not a pristine test estimate. No DEV evaluation-half gradients are used by its crossfit model. Any final pooled DEV score is in-sample. User performs portal submission. Keep A/B/C2/C1 and accepted archives exact."
+}

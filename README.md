@@ -1,32 +1,102 @@
-# A3 -- Rank Fusion + LTR Arena (student starter)
+# Rank Fusion and Learning to Rank
 
-Fuse four base rankers, then train pointwise / RankNet / LambdaMART rankers on MSLR-WEB10K Fold1 without overfitting. Full spec: the assignment PDF. Held-out data is **not** here and must not be sought (honor code).
+COL764 Assignment 3 compares three ways to improve document ranking: combining
+existing retrieval scores, learning a neural relevance scorer, and training a
+LambdaMART tree ranker. It also includes a reusable training recipe for new
+ranking datasets whose feature count is unknown in advance.
 
-## Quick start
+This repository contains the implemented algorithms, training and evaluation
+tools, tests, and assignment requirements. The full problem statement is in
+[a3-rankfusion-LTR.pdf](a3-rankfusion-LTR.pdf).
+
+## What was implemented
+
+- **Rank fusion:** reciprocal rank fusion, min-max CombSUM, CombMNZ and
+  nonnegative weighted fusion.
+- **Pointwise learning:** a plain ReLU MLP trained on relevance grades with
+  squared-error loss.
+- **Pairwise learning:** RankNet with numerically stable pair loss and sampled
+  preferred-document pairs from the same query. Optional trainers add
+  relevance-gap or nDCG-based weighting and query-balanced updates.
+- **Tree ranking:** LightGBM LambdaMART training, query-grouped cross-validation,
+  feature transforms and native-text model loading.
+- **Transfer training:** a deterministic, resource-bounded recipe that handles
+  varying feature widths and writes a model the same inference code can load.
+
+## How the pieces fit together
+
+```text
+Supplied candidate documents
+  |-- base retrieval scores --> normalized weighted fusion --> ranked documents
+  |-- numeric features -----> pointwise / RankNet MLP -------> ranked documents
+  `-- numeric features -----> query feature views + trees ---> ranked documents
 ```
-pip install -r requirements.txt
-bash scripts/smoke_test.sh                 # toy data, trains, runs the harness, runs tests
-python scripts/prepare_mslr.py --fold-dir <MSLR-WEB10K/Fold1>     # real data -> data/train, data/dev
-python scripts/run_recipe.py                      # Track C1 dry run on toy data (synthetic transfer sets; see docs/TRANSFER_TRACK.md)
-python scripts/cv_lambdamart.py --train data/train --trees 50 100 200 400   # local train-vs-validation gap
-python scripts/train_model.py --train data/train --out submission/model.txt --trees 200
-python -m harness.run_harness --features data/dev/vali.txt --model submission/model.txt
+
+These are separate ranking approaches used for comparison. Neural scores are
+not automatically fed into the tree ranker or mixed into the fusion scores.
+
+The fusion entry point currently uses min-max CombSUM with weights `0.375`
+for whole-document BM25, `0.25` for title BM25 and `0.375` for Dirichlet LMIR.
+The JM LMIR channel has weight zero. The policy was selected using TRAIN
+queries; its configuration is retained in
+[`configs/fusion_selected.json`](configs/fusion_selected.json).
+
+For learned ranking, preprocessing can add each feature's **within-query rank
+and min-max position** alongside its raw value. These statistics use only the
+current candidate query. Native model feature names record the schema, so
+training and inference apply the same transform. The plain neural trainers
+instead use training-fitted standardization.
+
+## Start reading here
+
+- [`submission/ranking.py`](submission/ranking.py): model loading, fusion and
+  tree-reranking entry points.
+- [`submission/fusion.py`](submission/fusion.py): score-combination formulas.
+- [`submission/pointwise_pairwise.py`](submission/pointwise_pairwise.py): neural
+  losses, pair sampling, updates and training loops.
+- [`submission/query_features.py`](submission/query_features.py): query-local transforms.
+- [`submission/recipe.py`](submission/recipe.py): training on an unfamiliar feature layout.
+- [`docs/IMPLEMENTATION.md`](docs/IMPLEMENTATION.md): training workflow,
+  experimental extensions, validation choices and important limitations.
+
+## Setup and a runnable example
+
+Use Python 3.12 for the pinned development dependencies:
+
+```sh
+python -m venv .venv
+# Windows (PowerShell): .\.venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+
+python scripts/make_toy_data.py --out data/toy
+python scripts/make_toy_data.py --out data/toy_transfer --transfer-sets --n-vali 50
+python scripts/train_model.py --train data/toy --out submission/model.txt --trees 30
+python scripts/train_neural.py --kind both --train data/toy --dev data/toy --out-dir submission
+python -m pytest -q
+python -m harness.run_harness --features data/toy/vali.txt --model submission/model.txt
 ```
 
-## What you write
-| file | what |
-|---|---|
-| `submission/fusion.py` | `rrf_scores` and `combsum_scores` and/or `combmnz_scores` (TODOs). Until RRF works, `ranking.py` falls back to sorting by the BM25 channel |
-| `submission/pointwise_pairwise.py` | `set_seed`, `pointwise_loss`, `make_pairs`, `ranknet_loss`, the two `*_step`s, the training loop (TODOs). Your trained `pairwise_model.pt` is also scored on the leaderboard (Track P): see the module docstring for what you may tune |
-| `submission/ranking.py` | the competition entry: keep the shape, improve the internals |
-| `scripts/train_model.py` | your reproducible LambdaMART training script |
-| `submission/recipe.py` | your training recipe, run by staff on undisclosed benchmarks for Track C1 (working default provided; tune it so it transfers) |
+The example generates local test data and weights, then runs the tests and
+harness. It demonstrates the code path; it does not recreate a leaderboard
+model or establish real-data accuracy. `requirements.txt` preserves the
+original runtime/grading dependency contract.
 
-Self-check your parts: `python -m pytest tests/test_student_todos.py` (fails until TODOs are done). CI only gates the interface (`tests/` minus that file).
+For released MSLR TRAIN/DEV data, follow [data/README.md](data/README.md) and
+[docs/DATA.md](docs/DATA.md). Training scripts accept data paths and parameters
+through their CLI options. The withheld test split is not part of the project.
 
-Docs: `docs/SUBMISSION_INTERFACE.md`, `docs/GRADING.md`, `docs/RANKNET_PRIMER.md`, `docs/DATA.md`, `docs/TRANSFER_TRACK.md`, `docs/SUBMISSION_NOTES.md` (fill in and keep as your README section).
+## Repository map
 
-## Layout
-`harness/` metrics, I/O, CV, leaderboard formulas, runner (do not edit; staff run an identical copy) - `submission/` your entry - `scripts/` tooling - `data/toy/` and `data/toy_transfer/` synthetic data - `tests/`.
+- `submission/`: algorithms and inference interfaces.
+- `scripts/`: data preparation, training, cross-validation and model export.
+- `harness/`, `tests/`: evaluator and implementation checks.
+- `configs/`: parameter protocols for the experiment tooling.
+- `docs/`: implementation guide, formulas, interfaces and requirements.
 
-The shipped `submission/model.txt` / `pointwise_model.pt` / `pairwise_model.pt` are trained on the toy data only: they exist so the pipeline runs end to end.
+The [interface contract](docs/SUBMISSION_INTERFACE.md),
+[RankNet primer](docs/RANKNET_PRIMER.md),
+[transfer requirements](docs/TRANSFER_TRACK.md) and
+[original starter guide](docs/STARTER_README.md) give additional context.
+Reports, trained weights, generated datasets, old score histories and local
+environments are excluded from Git. All training and inference source remains.

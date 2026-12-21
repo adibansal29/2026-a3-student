@@ -1,0 +1,24 @@
+{
+  "role": "Released DEV is explicitly used for Track A tuning. In-sample objective, not unseen validation. Does not change B/P/C1/C2.",
+  "units": 16,
+  "powers": [
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0,
+    3.0,
+    4.0
+  ],
+  "rrf_constants": [
+    1.0,
+    3.0,
+    5.0,
+    15.0,
+    100.0,
+    200.0
+  ],
+  "promotion": "Both raw metrics nondecreasing and at least one strictly higher .005 grade band; retain existing fusion otherwise."
+}

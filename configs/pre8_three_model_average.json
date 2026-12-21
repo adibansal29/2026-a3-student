@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "run_dir": "runs/pre8-three-model-20261019T083913Z",
+  "frozen_at_utc": "2026-10-19T08:39:13.154492+00:00",
+  "parents": [
+    {
+      "id": "plain64",
+      "path": "runs/p05-baselines-20261017132236Z/pairwise/pairwise_model.pt",
+      "sha256": "fc564e69052e85266eef09c695eb2c4d3c1ea87680144160810337e775924c5d"
+    },
+    {
+      "id": "plain128",
+      "path": "runs/pre8-hardening-20261018T224536Z/pairwise-refinement/jobs/wide_shallow/attempt-001/pairwise_model.pt",
+      "sha256": "c455c3a36f987098ea5b33ff214c65817faca28cfedc3a992c492cfb7799cfed"
+    },
+    {
+      "id": "ndcg64",
+      "path": "runs/pre8-hardening-20261018T224536Z/pairwise-refinement/jobs/weighted_stable/attempt-001/pairwise_model.pt",
+      "sha256": "b94b1188d2047a8e85c28e880ddc8f3bb62b76b4c029c5bca617aa7944a726c9"
+    }
+  ],
+  "weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "hidden": [
+    256
+  ],
+  "fit": "No new optimization; parents fit TRAIN relevance labels only with identical TRAIN standardization.",
+  "selection": "One fixed candidate, evaluated using DEV; promote only if DEV nDCG@10 >= accepted baseline + 0.001. No weight or candidate search.",
+  "accepted_dev_ndcg@10": 0.44147878277658653,
+  "minimum_gain": 0.001,
+  "held_out_labels_used": false,
+  "server_held_out_metric_used_for_selection": false,
+  "part8_started": false
+}

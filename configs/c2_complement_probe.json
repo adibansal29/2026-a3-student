@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "purpose": "Cheap diagnostic of complementary tree and neural errors using already saved, genuinely held-out TRAIN-fold predictions; no additional fitting.",
+  "baseline": "#267 selection's three outer TRAIN-fold tree score vectors, not the final pooled artifact",
+  "neural": "Existing pair-fold0/1/2-bounded outer-scores.npy, trained with separate inner stopping queries. No final full-TRAIN neural scores are used in this probe.",
+  "neural_remote": "/scratch/ee/btech/ee3231219/col764-a3/other-tracks-20261020T094133Z",
+  "normalizations": ["query_zscore", "query_rank"],
+  "neural_weights": [0.1, 0.25, 0.4],
+  "promotion": "Only investigate an inference variant if the three-fold mean gain is >= .002 and all three fold gains are positive. Otherwise reject without production changes.",
+  "scope": "No new weights or modifications to fusion, P artifacts or C1 recipe. This is a separate optional score-complement probe; the tree-training protocol and its model selection are unchanged.",
+  "rationale": "Burges et al. 2011 section 4.3 reports normalized score combinations including weaker neural rankers can help complementary models. This is not evidence about this hidden grader.",
+  "source": "https://proceedings.mlr.press/v14/burges11a/burges11a.pdf",
+  "declared_before_probe_outcomes": true
+}

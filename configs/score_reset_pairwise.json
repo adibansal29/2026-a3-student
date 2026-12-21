@@ -1,0 +1,15 @@
+{
+  "purpose": "Test extra released fitting queries with a genuinely fixed epoch budget and matched held-out TRAIN query evaluation; P only, no change to A/B/C2/C1",
+  "duration": {"epochs": 23, "reason": "Median of six previously recorded best epochs [17,26,31,23,15,23], frozen before this experiment"},
+  "training": {"hidden":128,"epochs":23,"queries_per_batch":8,"lr":0.001,"pairs_per_query":300,"metric_weight":0.5,"top_fraction":0.5,"top_k":20,"fixed_epochs":true},
+  "clip": 5.0,
+  "seeds": [0,1],
+  "format": "Two fixed clipping ReLU layers [136,136] plus two independent 128-unit learned heads concatenated to 256; fixed equal mean, pristine staff loader",
+  "cv": "Original TRAIN folds 0/1/2; control fits remaining 4800 TRAIN queries, candidate adds all 2000 released DEV queries. Neither sees outer labels for fitting, stopping, preprocessing or epoch selection. Both arms use identical seeds, capacity, sampling and fixed duration.",
+  "screen": {"fold":0,"min_paired_gain":0.002},
+  "confirmation": {"folds":[1,2],"min_three_fold_mean_gain":0.003,"positive_folds":3,"paired_query_bootstrap_lower_95_gt":0},
+  "benchmark": {"fit":"all TRAIN only, fixed duration","evaluate":"released DEV, no stopping","minimum_mean_ndcg":0.4561322199179977,"reason":"Do not replace a stronger architecture on the basis of additional data alone; within .002 of retained P DEV .458132 is required"},
+  "final": "Only after both gates pass, two fixed-seed fits on all released TRAIN+DEV. DEV then explicitly in-sample, never a generalization claim. One separate P-only archive retaining #283 native tree and every other artifact.",
+  "budgets": {"max_cv_fits":12,"benchmark_fits":2,"max_final_fits":2,"concurrent_jobs":2,"cpus":4,"ram_gb":8,"minutes_per_job":30},
+  "integrity": "Relevance labels only; no withheld labels, hidden version simulation, teacher scores or distillation. This is adaptive follow-up after prior TRAIN CV and DEV development, not a pristine test estimate. All accepted archives are preserved."
+}

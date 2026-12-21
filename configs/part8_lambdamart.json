@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "purpose": "Part 8 staged LambdaMART capacity/duration/rate/regularization search",
+  "data_policy": "Permitted Fold1 TRAIN only for search and selection; DEV reporting after selection; no held-out data",
+  "folds": "configs/part8_train_folds.json",
+  "seed": 0,
+  "threads_per_fit": 4,
+  "max_concurrent_fits": 2,
+  "per_trial_timeout_seconds": 2400,
+  "per_shard_budget_seconds": 7200,
+  "max_trees": 2400,
+  "screen": {
+    "validation_fold": 0,
+    "trees": [
+      100,
+      200,
+      400
+    ],
+    "promote": 4,
+    "rank_metric": "validation nDCG@10 at 400; descending, then ID"
+  },
+  "extend": {
+    "validation_fold": 0,
+    "trees": [
+      100,
+      200,
+      400,
+      800,
+      1200,
+      1600,
+      2400
+    ],
+    "promote": 2,
+    "rank_metric": "best validation nDCG@10 over fixed prefixes, descending then ID"
+  },
+  "confirmation": {
+    "folds": 5,
+    "trees": [
+      100,
+      200,
+      400,
+      800,
+      1200,
+      1600,
+      2400
+    ],
+    "include_baseline_100_trees": true,
+    "metric": "mean TRAIN query-CV nDCG@10",
+    "sample_std_ddof": 1,
+    "near_tie_tolerance": 0.0005,
+    "near_tie_rule": "fewest num_leaves * trees, then trees, leaves, ID",
+    "early_stopping": false,
+    "selected_cv_is_unbiased_test": false
+  },
+  "final_diagnostic": {
+    "fit": "all TRAIN, once; maximum fixed count of the selected family",
+    "export": "frozen TRAIN-CV selected tree count",
+    "dev": "all fixed prefixes reported; no DEV-based promotion or count selection"
+  },
+  "candidates": [
+    {
+      "id": "l15",
+      "params": {
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_data_in_leaf": 50,
+        "lambda_l2": 1.0,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 1,
+        "lambdarank_truncation_level": 30
+      }
+    },
+    {
+      "id": "l31",
+      "params": {
+        "num_leaves": 31,
+        "learning_rate": 0.05,
+        "min_data_in_leaf": 50,
+        "lambda_l2": 1.0,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 1,
+        "lambdarank_truncation_level": 30
+      }
+    },
+    {
+      "id": "l63",
+      "params": {
+        "num_leaves": 63,
+        "learning_rate": 0.05,
+        "min_data_in_leaf": 50,
+        "lambda_l2": 1.0,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 1,
+        "lambdarank_truncation_level": 30
+      }
+    },
+    {
+      "id": "l127",
+      "params": {
+        "num_leaves": 127,
+        "learning_rate": 0.05,
+        "min_data_in_leaf": 50,
+        "lambda_l2": 1.0,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 1,
+        "lambdarank_truncation_level": 30
+      }
+    },
+    {
+      "id": "l63_regularized",
+      "params": {
+        "num_leaves": 63,
+        "learning_rate": 0.05,
+        "min_data_in_leaf": 100,
+        "lambda_l2": 10.0,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 1,
+        "lambdarank_truncation_level": 30
+      }
+    },
+    {
+      "id": "l127_regularized",
+      "params": {
+        "num_leaves": 127,
+        "learning_rate": 0.05,
+        "min_data_in_leaf": 100,
+        "lambda_l2": 10.0,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 1,
+        "lambdarank_truncation_level": 30
+      }
+    },
+    {
+      "id": "l31_fast",
+      "params": {
+        "num_leaves": 31,
+        "learning_rate": 0.1,
+        "min_data_in_leaf": 50,
+        "lambda_l2": 1.0,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 1,
+        "lambdarank_truncation_level": 30
+      }
+    },
+    {
+      "id": "l63_fast",
+      "params": {
+        "num_leaves": 63,
+        "learning_rate": 0.1,
+        "min_data_in_leaf": 50,
+        "lambda_l2": 1.0,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 1,
+        "lambdarank_truncation_level": 30
+      }
+    },
+    {
+      "id": "l63_slow",
+      "params": {
+        "num_leaves": 63,
+        "learning_rate": 0.03,
+        "min_data_in_leaf": 50,
+        "lambda_l2": 1.0,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 1,
+        "lambdarank_truncation_level": 30
+      }
+    },
+    {
+      "id": "l63_full",
+      "params": {
+        "num_leaves": 63,
+        "learning_rate": 0.05,
+        "min_data_in_leaf": 50,
+        "lambda_l2": 1.0,
+        "feature_fraction": 1.0,
+        "bagging_fraction": 1.0,
+        "bagging_freq": 0,
+        "lambdarank_truncation_level": 30
+      }
+    },
+    {
+      "id": "l63_top13",
+      "params": {
+        "num_leaves": 63,
+        "learning_rate": 0.05,
+        "min_data_in_leaf": 50,
+        "lambda_l2": 1.0,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 1.0,
+        "bagging_freq": 0,
+        "lambdarank_truncation_level": 13
+      }
+    },
+    {
+      "id": "l31_strong",
+      "params": {
+        "num_leaves": 31,
+        "learning_rate": 0.05,
+        "min_data_in_leaf": 100,
+        "lambda_l2": 10.0,
+        "feature_fraction": 0.6,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 1,
+        "lambdarank_truncation_level": 30
+      }
+    },
+    {
+      "id": "l255_regularized",
+      "params": {
+        "num_leaves": 255,
+        "learning_rate": 0.05,
+        "min_data_in_leaf": 100,
+        "lambda_l2": 10.0,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 1,
+        "lambdarank_truncation_level": 30
+      }
+    },
+    {
+      "id": "l127_fast",
+      "params": {
+        "num_leaves": 127,
+        "learning_rate": 0.1,
+        "min_data_in_leaf": 50,
+        "lambda_l2": 1.0,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 1,
+        "lambdarank_truncation_level": 30
+      }
+    }
+  ]
+}

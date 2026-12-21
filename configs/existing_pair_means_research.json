@@ -1,0 +1,12 @@
+{
+  "purpose":"Use already fitted relevance-only heads: test the two remaining equal three-parent means within the unchanged 256-unit bound; zero gradient fits",
+  "incumbent_sha256":"068adb913cc879cf6f690cb0376166660aa7e6c458593fc25af2ba0bd1bc85a5",
+  "old_remote":"/scratch/ee/btech/ee3231219/col764-a3/other-tracks-20261020T094133Z",
+  "parents":{"0":{"relative":"results/pair-final-bounded-seed0/pairwise_model.pt","sha256":"c261a1d5cab732611cbed3ceab8124b64e1513f7042f135a8e0a5c0620500792"},"1":{"relative":"results/pair-final-bounded-seed1/pairwise_model.pt","sha256":"9e28b11bcf2dcf8f8be6125a8fccd1fa104cb3e8a4446442e59203dc4a84e47b"},"2":{"relative":"results/pair-final-bounded-seed2/pairwise_model.pt","sha256":"a729256ae4763a0b33d0f18d0458c069cc15ab36bf29c336d3b9ad771fd3d164"},"wide":{"relative":"results/clipped-legacy-plain128/pairwise_model.pt","sha256":"06d4577a1103740ce1070dc52b82f8aa8e2af8862a515962d3748c8195852d6a"}},
+  "comparisons":[["0","2","wide"],["1","2","wide"]],
+  "weights":"Fixed equal thirds; shared clipping prefix; plain staff [136,136,256] MLP",
+  "halves_seed":20261021,
+  "promotion":{"minimum_DEV_gain":0.002,"both_fixed_halves_positive":true,"paired_query_bootstrap_lower95_gt":0,"merge_max_error":0.000005},
+  "selection":"Among eligible exports choose the higher actual staff-loaded DEV nDCG; no coefficient search, new fit, width increase or changed preprocessing",
+  "disclosure":"All parent weights fit TRAIN only but checkpoints and prior combinations used DEV. Individual seed DEV results motivated these two additional comparisons. This is adaptive development, not a pristine generalization estimate; hidden P needs the student's portal. No distillation. Preserve every accepted ZIP and all other artifacts."
+}

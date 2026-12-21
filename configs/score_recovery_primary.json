@@ -1,0 +1,44 @@
+{
+  "id": "both63",
+  "mode": "raw_rank",
+  "params": {
+    "num_leaves": 63,
+    "min_data_in_leaf": 250,
+    "lambda_l2": 20,
+    "min_gain_to_split": 0.01,
+    "feature_fraction": 0.7
+  },
+  "trees": 1000,
+  "folds": [
+    0.4761335616776881,
+    0.48731484231356814,
+    0.4841221147477492,
+    0.4836988738074775,
+    0.4959850452395043
+  ],
+  "mean_ndcg": 0.4854508875571975,
+  "sample_sd": 0.007177927213214359,
+  "train_mean": 0.671084581560536,
+  "validation_train_ratio": 0.7233825674080203,
+  "fit_seconds": [
+    269.4117973931134,
+    428.45927474461496,
+    258.00317183323205,
+    502.9074838217348,
+    271.5065795276314
+  ],
+  "common": {
+    "learning_rate": 0.04,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.85,
+    "bagging_freq": 1,
+    "max_bin": 127,
+    "lambdarank_truncation_level": 30,
+    "feature_fraction_bynode": 0.8
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ]
+}

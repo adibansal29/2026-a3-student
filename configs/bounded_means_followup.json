@@ -1,0 +1,15 @@
+{
+  "version":1,
+  "timing":"Declared during bounded final seed fitting, before all final seed/mean reports and without any new held-out result",
+  "reason":"Retain the strong incumbent and its wide parent while using the independently query-validated clip=5 representation. The plain staff MLP can encode clipping around an existing relevance-trained head as well as a newly trained head.",
+  "feature_clip_unchanged":5.0,
+  "additional_candidates":[
+    {"id":"clipped-incumbent","parents":["legacy_incumbent_256"],"operation":"Embed the frozen original head behind the fixed clip=5 input layers; no fitting","hidden":[136,136,256]},
+    {"id":"bounded0-wide-ndcg","parents":["bounded_seed0_64","clipped_legacy_plain128","clipped_legacy_ndcg64"],"weights":"equal","hidden":[136,136,256]},
+    {"id":"bounded01-wide","parents":["bounded_seed0_64","bounded_seed1_64","clipped_legacy_plain128"],"weights":"equal","hidden":[136,136,256]}
+  ],
+  "seed_policy":"Reuse the same fixed seed indices 0 and 1 as the earlier wide-parent follow-up; no best-seed search",
+  "extra_fits":0,
+  "promotion":"Compare these three and the original bounded-three mean with the unchanged gate: actual staff-loaded DEV gain >= .002 versus original incumbent and positive gains on both fixed halves. No clipping-threshold or fitted coefficient search.",
+  "caveat":"Adaptive DEV development, not an untouched test. Legacy heads already fit relevance labels only; no teacher/student training or new hidden data. Final held-out gain requires the student's portal."
+}

@@ -1,0 +1,15 @@
+{
+  "version":1,
+  "timing":"Declared after nested TRAIN-fold confirmation and during final seed fitting; before seeing all final seed reports or any new held-out result",
+  "reason":"The incumbent includes a 128-unit plain RankNet parent. The original fresh-three means omit it because 192+128 exceeds the staff width bound. Add three fixed means that preserve this complementary parent within 256 units, rather than discarding its signal.",
+  "extra_means":[
+    {"id":"fresh0-wide-ndcg","parents":["fresh_seed0_64","legacy_plain128","legacy_ndcg64"],"weights":"equal","hidden":256},
+    {"id":"fresh0-wide-plain","parents":["fresh_seed0_64","legacy_plain128","legacy_plain64"],"weights":"equal","hidden":256},
+    {"id":"fresh01-wide","parents":["fresh_seed0_64","fresh_seed1_64","legacy_plain128"],"weights":"equal","hidden":256}
+  ],
+  "seed_policy":"Seeds 0 and 1 are fixed here by index, not selected as the best final DEV seeds",
+  "extra_fits":0,
+  "total_final_fits_unchanged":3,
+  "promotion_rule_unchanged":"DEV gain >= .002 versus incumbent and positive gains on both fixed halves; compare the original three means and these three additions",
+  "caveat":"This is adaptive model development using repeatedly consulted DEV, not an untouched test. Fresh held-out improvement is unknown. Labels-only training and pristine staff MLP format remain mandatory."
+}

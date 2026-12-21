@@ -1,0 +1,48 @@
+{
+  "models": {
+    "seed": 0,
+    "threads": 4,
+    "trees": 100,
+    "num_leaves": 15,
+    "learning_rate": 0.05,
+    "min_data_in_leaf": 50,
+    "lambda_l2": 1.0,
+    "neural": {
+      "epochs": 20,
+      "batch_size": 1024,
+      "lr": 0.001,
+      "pairs_per_query": 300,
+      "patience": 3,
+      "hidden": [
+        64
+      ],
+      "threads": 1
+    }
+  },
+  "split_roles": {
+    "fit": "all 6,000 TRAIN queries; standardizer fit only on TRAIN",
+    "fusion": "fixed four channels, unweighted RRF c=60, CombSUM/CombMNZ; no tuning",
+    "lambdamart": "100 fixed trees; DEV reporting only",
+    "neural": "DEV checkpoint selection and early stopping; DEV metrics are development results",
+    "held_out": "not obtained or used",
+    "cv": "not performed in Part 5"
+  },
+  "out_dir": "runs/reproduce-initial",
+  "cache_dir": ".cache/part5-web10k-v1",
+  "data": {
+    "train": {
+      "path": "data/train/train.txt",
+      "rows": 723412,
+      "queries": 6000,
+      "features": 136,
+      "sha256": "6eb3fae4e1186e1242a6520f53a98abdbcde5b926dd19a28e51239284b1d55dc"
+    },
+    "dev": {
+      "path": "data/dev/vali.txt",
+      "rows": 235259,
+      "queries": 2000,
+      "features": 136,
+      "sha256": "e86fb3fe7e8a5f16479da7ce04f783ae85735f17f66016786c3ffc797dd9d4db"
+    }
+  }
+}

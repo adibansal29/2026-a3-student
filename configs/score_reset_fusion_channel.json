@@ -1,0 +1,13 @@
+{
+  "role": "Explicit released-DEV Track A tuning only; per-channel monotone calibration of the three incumbent active channels. No out-of-sample claim.",
+  "units": 16,
+  "powers": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "JM_weight": 0,
+  "promotion": "Both raw metrics nondecreasing and at least one higher .005 grade band; otherwise keep incumbent."
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "purpose": "Improve C2 and P after #221/#224; retain accepted #193 as benchmark and fallback",
+  "data_config": "configs/initial_baselines.json",
+  "folds": "configs/part8_train_folds.json",
+  "folds_sha256": "cdf9c95cba5688cd565c9717f44ffb7dd4b752421795b241c0fed34bd0146e19",
+  "previous_remote": "/scratch/ee/btech/ee3231219/col764-a3/score-recovery-20261019T202245Z",
+  "tree": {
+    "mode": "raw_rank",
+    "common": {"num_leaves":63,"learning_rate":0.04,"min_data_in_leaf":250,"lambda_l2":20,"min_gain_to_split":0.01,"feature_fraction":0.7,"feature_fraction_bynode":0.8,"bagging_fraction":0.85,"bagging_freq":1,"max_bin":127,"lambdarank_truncation_level":30},
+    "profiles": [
+      {"id":"query_bag","params":{"bagging_by_query":true},"prefixes":[200,600,1000]},
+      {"id":"smooth","params":{"path_smooth":100},"prefixes":[200,600,1000]},
+      {"id":"dart","params":{"boosting":"dart","drop_rate":0.1,"skip_drop":0.5,"max_drop":50},"prefixes":[200,600]}
+    ],
+    "screen": "All three families on TRAIN fold 0; best prefix ranks families. Retain at most two with score at least .468.",
+    "confirm": "Retained families on remaining four TRAIN query folds. DART prefixes are actual saved training states, never slices of later trees.",
+    "selection": "Compare all five-fold means. Require mean >= .477. Export best mean and smallest prefix within .003 of it when different, at most two choices. Fixed equal mean of three final seeds. No DEV stopping or C2 transformation simulation.",
+    "final_fit_splits": ["TRAIN","DEV"],
+    "seeds": [0,1,2],
+    "maximum_cv_fits":11,
+    "maximum_final_fits":6
+  },
+  "pairwise": {
+    "common":{"hidden":64,"epochs":32,"patience":6,"queries_per_batch":8,"lr":0.001,"pairs_per_query":300,"top_k":20,"top_fraction":0.5},
+    "profiles":[{"id":"uniform","metric_weight":0.0},{"id":"mixed","metric_weight":0.5},{"id":"metric","metric_weight":1.0}],
+    "screen":"TRAIN fold 0 as outer evaluation; deterministic 15% of the remaining query IDs is inner stopping data, never used for gradients. All three profiles use identical splits.",
+    "confirm":"Best fresh metric-driven profile and uniform control on outer folds 1 and 2, with separate inner stopping queries. Advance only if mean gain >= .001 and at least two of three fold gains positive.",
+    "final":"At most three full TRAIN seed fits for advancing profile, DEV stopping. Export plain staff-loadable MLPs; compare equal fresh-three mean, fresh-three plus legacy plain64 mean, and fresh-three plus legacy ndcg64 mean; width <=256. Retain incumbent unless DEV gain >= .002 and both fixed DEV halves improve.",
+    "maximum_cv_fits":7,
+    "maximum_final_fits":3,
+    "labels_only":true,
+    "distillation":false
+  },
+  "resources":{"maximum_concurrent_jobs":2,"cpus_per_job":4,"ram_gb_per_job":8,"wall_minutes_per_job":30},
+  "portal_observation":{"best":193,"B":0.6280,"P":0.4340,"C2":0.3656,"conservative_id":221,"conservative_B":0.5297,"conservative_C2":0.3670,"raw_id":224,"raw_B":0.5349,"raw_C2":0.3561},
+  "integrity":"Released TRAIN and DEV only. No held-out rows/labels, external ranking dataset, benchmark identification, qid lookup or invented hidden-version simulator. C1 and fusion retained. New DEV tree reports are in-sample. Portal scores determine actual hidden improvement."
+}

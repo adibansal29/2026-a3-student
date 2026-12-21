@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "purpose": "C2 follow-up with distance-preserving query features, frozen #241 A/P/C1 and nominal B floor",
+  "data_config": "configs/initial_baselines.json",
+  "folds": "configs/part8_train_folds.json",
+  "folds_sha256": "cdf9c95cba5688cd565c9717f44ffb7dd4b752421795b241c0fed34bd0146e19",
+  "previous_remote": "/scratch/ee/btech/ee3231219/col764-a3/score-recovery-20261019T202245Z",
+  "focus_remote": "/scratch/ee/btech/ee3231219/col764-a3/other-tracks-20261020T094133Z",
+  "profiles": [
+    {
+      "id": "relative63",
+      "mode": "rank_minmax"
+    },
+    {
+      "id": "augmented63",
+      "mode": "raw_rank_minmax"
+    }
+  ],
+  "common": {
+    "num_leaves": 63,
+    "learning_rate": 0.04,
+    "min_data_in_leaf": 250,
+    "lambda_l2": 20,
+    "min_gain_to_split": 0.01,
+    "feature_fraction": 0.7,
+    "feature_fraction_bynode": 0.8,
+    "bagging_fraction": 0.85,
+    "bagging_freq": 1,
+    "max_bin": 127,
+    "lambdarank_truncation_level": 30
+  },
+  "prefixes": [
+    600,
+    1000,
+    1600
+  ],
+  "cv_folds": [
+    0,
+    1,
+    2
+  ],
+  "final_seeds": [
+    0,
+    1,
+    2
+  ],
+  "selection": {
+    "screen_fold0_floor": 0.469,
+    "confirm": "Both profiles clearing .469 on TRAIN fold 0 confirm on outer TRAIN folds 1 and 2. No outer-fold stopping.",
+    "baseline_folds": [
+      0.4761335616776881,
+      0.48731484231356814,
+      0.4841221147477492
+    ],
+    "cv_mean_floor_relative_to_baseline": -0.005,
+    "prefix_tolerance_from_profile_best": 0.002,
+    "B_floor": 0.6279855880271468,
+    "B_floor_role": "DEV is explicitly included in final fitting; this is only an in-sample regression guard, never evidence of unseen generalization.",
+    "publish": "At most two explicitly experimental candidates with eligible TRAIN CV prefix and full DEV B >= incumbent. No C2 improvement claim until portal. Accepted a3-submission.zip stays byte-identical."
+  },
+  "maximum_cv_fits": 6,
+  "maximum_final_fits": 6,
+  "maximum_concurrent_jobs": 2,
+  "cpu_per_job": 4,
+  "memory_gb_per_job": 8,
+  "frozen": {
+    "main_zip_sha256": "c78b9d1eafa50b482df91fb84097097774b5e47eeaba29539af60bd13e16c915",
+    "pairwise_sha256": "068adb913cc879cf6f690cb0376166660aa7e6c458593fc25af2ba0bd1bc85a5"
+  },
+  "split_roles": {
+    "CV": "Released TRAIN, disjoint query folds, no early stopping",
+    "final_trees": "Released TRAIN+DEV, declared, fixed CV-eligible prefixes",
+    "neural_fusion_recipe": "Unchanged #241 artifacts/source",
+    "hidden": "No hidden rows, labels, benchmark identification or construction simulation"
+  },
+  "portal_pending": {
+    "filename": "a3-submission-c2-regularized.zip",
+    "user_says_submitted": true,
+    "C2": null
+  }
+}

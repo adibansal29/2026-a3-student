@@ -1,19 +1,10 @@
-# Submission notes (required, Sections 8 and 10) -- copy to your repo root README
+# Source repository
 
-## Training-data declaration
-| model | trained on (TRAIN / DEV / both) | tuned on | early-stopped on |
-|---|---|---|---|
-| LambdaMART `model.txt` | | | |
-| pointwise_model.pt | | | |
-| pairwise_model.pt | | | |
-| recipe.py (run by staff on hidden benchmarks) | each hidden benchmark's train+vali | MSLR TRAIN CV / synthetic transfer sets | |
+This checkout contains implementation, training/evaluation tools, tests and
+assignment requirements. It is not a ready-to-upload assignment ZIP. Trained
+weights, datasets, reports and generated runs are kept outside version control.
 
-## Fusion method and why
-## LambdaMART hyperparameters and how chosen (cite your CV table)
-## Final configuration: what you traded off between dev accuracy and generalization
-
-## AI-use disclosure
-(List every AI tool used and for what; "none" if none.)
-
-## Code provenance
-(List any external code or formulas consulted beyond lectures, with links; "none" if none.)
+Generate the synthetic fixtures and local weights using the README commands
+before running the full tests. For actual data, follow data/README.md. The
+original assignment interface and requirements remain in the handout and
+other documents in this folder.

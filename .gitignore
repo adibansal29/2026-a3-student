@@ -1,0 +1,58 @@
+# Python environments and generated caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Local configuration, credentials and editor files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/
+.codex/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Rebuildable outputs and submission archives
+/runs/
+/dist/
+/submissions/
+*.zip
+*.tar
+*.tar.gz
+*.log
+
+# LaTeX intermediates
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+
+# Released data remains local
+/data/train/
+/data/dev/
+
+# Reports and assignment deliverables are not part of the source repository
+/report/
+/reports/
+/report.pdf
+/report.zip
+*.pt
+*.pth
+*.onnx
+*.safetensors
+/submission/model.txt
+/data/toy/
+/data/toy_transfer/

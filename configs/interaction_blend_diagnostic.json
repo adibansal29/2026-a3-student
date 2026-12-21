@@ -1,0 +1,15 @@
+{
+  "purpose": "Separate fixed blend diagnostic after the pure interaction-limited family fails its clean-query screen.",
+  "prefix": 1200,
+  "prefix_role": "Adaptive: best pure prefix from already observed TRAIN fold 0. No claim of untouched selection.",
+  "new_weight": 0.5,
+  "other_weight": 0.5,
+  "reference": "Matched #283 outer-fold analogue, not the pooled final model.",
+  "fold": 0,
+  "advance_gate": {"mean_ndcg_gain": 0.0005, "query_bootstrap_lower_floor": -0.002},
+  "no_weight_or_prefix_grid": true,
+  "new_fits": 0,
+  "conditional_confirmation": "Only after the diagnostic gate: fixed-prefix original TRAIN folds 1/2. Require mean three-fold gain >= .001, two positive folds and query-bootstrap lower bound > 0. Freeze before any additional fitting.",
+  "C2_gain_proven": false,
+  "research": "https://proceedings.mlr.press/v14/burges11a.html"
+}

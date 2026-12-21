@@ -1,0 +1,33 @@
+{
+  "id": "rank31-control",
+  "mode": "rank",
+  "params": {
+    "num_leaves": 31,
+    "min_data_in_leaf": 150,
+    "lambda_l2": 10
+  },
+  "common": {
+    "learning_rate": 0.04,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.85,
+    "bagging_freq": 1,
+    "max_bin": 127,
+    "lambdarank_truncation_level": 30,
+    "feature_fraction_bynode": 0.8
+  },
+  "trees": 600,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "fit_splits": [
+    "TRAIN",
+    "DEV"
+  ],
+  "comparison": "Identical final training data, seeds, duration and hyperparameters to already submitted #224 raw31 control; only the feature representation changes to within-query ranks",
+  "cv_coverage": "Prior recovery fold-0 rank31 receipt only; not five-fold confirmed and weaker nominal CV than the hybrid family. Exported as an explicitly labeled representation control, never claimed a validated accuracy improvement.",
+  "cv_receipt": "runs/score-recovery-20261019T202245Z/fetched-cv/results--fold-0-rank31--metrics.json",
+  "prior_fold0_ndcg": 0.457966837042522,
+  "prior_fold0_train_ndcg": 0.5502994446927194
+}

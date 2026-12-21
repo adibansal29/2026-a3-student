@@ -1,0 +1,37 @@
+{
+  "id": "query_bag",
+  "params": {
+    "bagging_by_query": true
+  },
+  "trees": 600,
+  "folds": [
+    0.4755292238877905,
+    0.48856027512030836,
+    0.48097439815021353,
+    0.4834049555521984,
+    0.49400435134470977
+  ],
+  "mean": 0.4844946408110441,
+  "train_mean": 0.6063044338327146,
+  "mode": "raw_rank",
+  "common": {
+    "num_leaves": 63,
+    "learning_rate": 0.04,
+    "min_data_in_leaf": 250,
+    "lambda_l2": 20,
+    "min_gain_to_split": 0.01,
+    "feature_fraction": 0.7,
+    "feature_fraction_bynode": 0.8,
+    "bagging_fraction": 0.85,
+    "bagging_freq": 1,
+    "max_bin": 127,
+    "lambdarank_truncation_level": 30
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "mean_ndcg": 0.4844946408110441,
+  "sample_sd": 0.007087351404668344
+}

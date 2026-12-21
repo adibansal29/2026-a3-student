@@ -1,0 +1,27 @@
+{
+  "purpose":"Independent LambdaMART implementation: XGBoost rank:ndcg, explicitly permitted by assignment section 4.2. No incumbent mixing or changed A/P/C1 artifacts.",
+  "data_config":"configs/initial_baselines.json",
+  "data_cache":"/scratch/ee/btech/ee3231219/col764-a3/cache-web10k-v1",
+  "folds":"configs/part8_train_folds.json",
+  "folds_sha256":"cdf9c95cba5688cd565c9717f44ffb7dd4b752421795b241c0fed34bd0146e19",
+  "old_remote":"/scratch/ee/btech/ee3231219/col764-a3/score-recovery-20261019T202245Z",
+  "range_remote":"/scratch/ee/btech/ee3231219/col764-a3/c2-range-20261020T122418Z",
+  "previous_remote":"/scratch/ee/btech/ee3231219/col764-a3/c2-training-20261020T140910Z",
+  "incumbent":{"submission":283,"cv_folds":[0.47942617405013443,0.49250429336029233,0.48557358074631585],"archive_sha256":"0ac6f69f89323b2b756f1b6054eebab3776a6482dfd4c46a4a827198c004ee13"},
+  "mode":"raw_rank_minmax",
+  "common":{"objective":"rank:ndcg","tree_method":"hist","device":"cpu","grow_policy":"depthwise","max_depth":8,"max_leaves":64,"eta":0.05,"min_child_weight":5,"reg_lambda":10,"subsample":0.85,"colsample_bytree":0.85,"colsample_bynode":0.8,"max_bin":256,"base_score":0.0,"ndcg_exp_gain":true,"lambdarank_normalization":true,"nthread":4,"seed":0},
+  "profiles":[
+    {"id":"topk","params":{"lambdarank_pair_method":"topk","lambdarank_num_pair_per_sample":13,"lambdarank_score_normalization":true}},
+    {"id":"mean","params":{"lambdarank_pair_method":"mean","lambdarank_num_pair_per_sample":8,"lambdarank_score_normalization":true}},
+    {"id":"scorefree","params":{"lambdarank_pair_method":"topk","lambdarank_num_pair_per_sample":13,"lambdarank_score_normalization":false}}
+  ],
+  "prefixes":[600,1000,1600],
+  "screen":{"fold":0,"min_ndcg":0.47992617405013443,"confirm_at_most":2},
+  "selection":{"folds":[0,1,2],"minimum_mean_gain":0.003,"positive_folds":3,"paired_query_bootstrap_lower_95_gt":0,"confirmation_folds":[3,4],"confirmation_control":"Frozen raw-rank LightGBM fold models at 1000 rounds; the full #283 CV analogue exists only on folds0/1/2","confirmation_min_gain":0.003,"confirmation_both_positive":true,"minimum_all_five_mean":0.4885},
+  "final":{"fit_splits":["TRAIN","DEV"],"seeds":[0,1,2],"weights":"fixed equal arithmetic mean; native LightGBM identity text; explicitly declare original rank:ndcg objective; actual native scores select prefixes","DEV_role":"in-sample after pooled final fit; never unseen generalization"},
+  "parity":{"source_score_max_error":0.0001,"native_vs_source_ndcg_max_abs_difference":0.00001,"thresholds":"strict float32 split comparison and missing routing, source float32 leaves, bias once","near_zero":"Canonicalize training features to native dense |x|<=1e-35 zero behavior; no change to runtime source","selection_metric":"actual native LightGBM scorer, never source scores when different"},
+  "optional_offline_trainer":{"package":"xgboost-cpu==3.0.5","wheel_sha256":"d02fc0f158f6eeb4c851d94802b11748b4b8d154231aaa7304ad392f5c35850a","grade_runtime":"Only existing LightGBM dependency; no XGBoost installed in grading package"},
+  "budget":{"maximum_cv_fits":9,"maximum_final_fits":3,"concurrent_jobs":2,"cpus_per_job":4,"ram_gb_per_job":8,"minutes_per_job":40},
+  "research":["https://xgboost.readthedocs.io/en/release_3.0.0/tutorials/learning_to_rank.html","https://xgboost.readthedocs.io/en/release_3.0.0/parameter.html#parameters-for-learning-to-rank-rank-ndcg-rank-map-rank-pairwise","https://xgboost.readthedocs.io/en/release_3.0.0/tutorials/saving_model.html","https://arxiv.org/abs/2204.01500"],
+  "integrity":"Released Fold1 TRAIN/DEV only. Original queries split before transformations; no outer stopping. Adaptive public development, not a pristine test estimate. No hidden labels, outside ranking datasets, benchmark identification, private-version simulation, distillation or portal upload by the agent. Prior accepted archives preserved."
+}
